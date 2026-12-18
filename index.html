@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOVARA Global Group — Beyond Business. Beyond Borders.</title>
+<meta name="description" content="Um ecossistema global que conecta empresas, pessoas, conhecimento, tecnologia e oportunidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* NOVARA Global Group — azul-marinho, dourado e cartões brancos */
+:root{
+  --navy:#08192B; --navy2:#0F3250; --gold:#D4A24C; --gold-soft:#F6E9CF;
+  --bg:#F4F6F9; --card:#FFFFFF; --ink:#0E1E30; --muted:#5C6B7C; --line:#DCE3EB;
+  --ok:#2F7A52; --ok-bg:#E3F3EA;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,80px); --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul,ol{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+
+/* Cabeçalho */
+.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);
+  background:rgba(8,25,43,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,162,76,.18);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--gold);border-radius:10px;font:500 23px/1 var(--serif);color:var(--gold)}
+.wordmark{font-weight:700;letter-spacing:.3em;font-size:14px;color:#fff}
+.top-nav{display:flex;align-items:center;gap:24px}
+.nl{font-size:14px;font-weight:500;color:#B8C4D2;transition:color .2s}.nl:hover{color:var(--gold)}
+.lang{background:none;border:0;font:600 13px var(--sans);color:#B8C4D2;cursor:pointer;padding:8px}.lang:hover{color:var(--gold)}
+
+/* Botões */
+.btn{display:inline-block;font:600 15px var(--sans);padding:13px 26px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--navy);color:#fff}.btn-solid:hover{background:var(--navy2)}
+.top .btn-solid,.hero .btn-solid{background:var(--gold);color:var(--navy)}
+.top .btn-solid:hover,.hero .btn-solid:hover{background:#e2b560}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff}.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#e2b560}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;
+  padding:clamp(56px,8vw,120px) var(--pad);
+  background:radial-gradient(900px 500px at 85% 20%,rgba(31,111,168,.45),transparent 60%),linear-gradient(160deg,var(--navy) 30%,var(--navy2))}
+.kicker{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-size:clamp(42px,6vw,82px);max-width:14ch}
+h1::after{content:"";display:block;width:72px;height:2px;background:var(--gold);margin-top:26px}
+.lead{margin:24px 0 30px;max-width:54ch;color:#C5D0DC;font-size:clamp(16px,1.5vw,19px)}
+.traits{display:flex;flex-wrap:wrap;gap:12px 36px;margin-bottom:34px;font-size:13px;color:#9FB0C2}
+.traits b{display:block;font:600 19px var(--sans);color:var(--gold)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+/* Painel de vidro com o logótipo orbital (elemento memorável) */
+.panel{border:1px solid rgba(255,255,255,.16);border-radius:24px;padding:30px;background:rgba(255,255,255,.05);backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.orbit{position:relative;aspect-ratio:1.5;display:grid;place-items:center}
+.ring{position:absolute;border:1px solid var(--gold);border-radius:50%}
+.r1{inset:6% 25%;opacity:.9}
+.r2{inset:22% 2%;transform:rotate(-20deg);opacity:.55;animation:spin 40s linear infinite}
+.r3{inset:0 36%;border-color:rgba(255,255,255,.2);animation:spin 60s linear infinite reverse}
+.r2::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.core{position:relative;font:500 clamp(64px,8vw,96px)/1 var(--serif);color:#fff}
+.pn{font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin:6px 0 16px}
+.panel ul{display:grid;gap:8px}
+.panel li{padding:10px 16px;border:1px solid rgba(255,255,255,.14);border-radius:10px;font-size:13px;letter-spacing:.06em;color:#DCE5EE;background:rgba(8,25,43,.35)}
+@keyframes spin{to{rotate:360deg}}
+
+/* Secções */
+.sector{padding:clamp(60px,8vw,104px) var(--pad)}
+.band{background:#EAEFF5}
+.sec-head{max-width:720px;margin-bottom:44px}
+h2{font-size:clamp(32px,4.2vw,52px)}
+.sub{margin-top:16px;color:var(--muted);max-width:66ch}
+.sub-h{font-size:27px;margin:56px 0 22px}
+.principle{margin-top:28px;padding-left:18px;border-left:2px solid var(--gold);font:italic 400 clamp(18px,2vw,22px)/1.45 var(--serif);color:var(--navy2);max-width:60ch}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+
+.flow{display:grid;grid-template-columns:repeat(3,1fr);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.flow>div{padding:30px;border-right:1px solid var(--line)}.flow>div:last-child{border:0}
+.flow h3{font-size:24px;margin-bottom:10px}.flow p{color:var(--muted);font-size:15px}
+.flow .hl{background:linear-gradient(160deg,var(--navy),var(--navy2));color:#fff}.flow .hl p{color:#C5D0DC}
+.engines{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:44px}
+.engines article{border-top:2px solid var(--gold);padding-top:22px}
+.engines h3{font-size:30px;margin-bottom:10px}.engines p{color:var(--muted);max-width:44ch}
+
+/* Cartões de unidades */
+.units{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.unit{display:flex;flex-direction:column;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px;
+  box-shadow:0 1px 2px rgba(8,25,43,.04);transition:box-shadow .25s,transform .25s}
+.unit:hover{box-shadow:0 22px 40px -24px rgba(8,25,43,.35);transform:translateY(-3px)}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);color:var(--navy2);font-size:18px;margin-bottom:10px}
+.unit h3{font:600 19px var(--sans);letter-spacing:0}.unit p{color:var(--muted);font-size:14.5px;flex:1}
+.pill{align-self:flex-start;margin-top:14px;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:6px;background:var(--gold-soft);color:#8A5F12}
+.p1{background:var(--navy);color:var(--gold)}.p2{background:var(--ok-bg);color:var(--ok)}
+.p3{background:var(--gold-soft);color:#8A5F12}.p4{background:#EDF0F4;color:var(--muted)}
+
+/* Secção escura (desenvolvimento humano) */
+.dark{background:linear-gradient(170deg,var(--navy),#0B2540);color:#fff}
+.dark .sub{color:#B8C4D2}.dark h2{color:#fff}
+
+/* Pesquisa */
+.search{display:flex;gap:10px;max-width:860px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 22px;box-shadow:0 20px 40px -28px rgba(8,25,43,.4)}
+.search input{flex:1;min-width:0;border:0;background:none;font:400 16px var(--sans);color:var(--ink)}
+.search input:focus{outline:none}.search:focus-within{border-color:var(--gold)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px}
+.cat{all:unset;box-sizing:border-box;cursor:pointer}
+.chip.cat{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 14px var(--sans);transition:background .2s,color .2s}
+.chip.cat:hover,.chip.cat.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.chip.cat:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+.results{margin-top:22px;display:grid;gap:12px;max-width:860px}.results:empty{display:none}
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.res h3{font-size:22px}.res small{color:#8A5F12;font-weight:600}.res p{color:var(--muted);margin-top:6px}
+.empty{padding:22px;border:1px dashed var(--gold);border-radius:14px;color:var(--muted);background:var(--gold-soft)}
+
+/* Públicos, passos, fases */
+.who{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.who li{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:24px}
+.who h3{font:600 17px var(--sans);margin-bottom:6px;letter-spacing:0}.who p{color:var(--muted);font-size:14.5px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}.steps.five{grid-template-columns:repeat(5,1fr)}
+.steps li{padding-top:20px;border-top:2px solid var(--gold)}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 13px var(--sans);margin-bottom:10px}
+.steps b{display:block;font:600 17px var(--sans)}.steps p{color:var(--muted);font-size:14.5px;margin-top:4px}
+
+/* Formulários */
+.demos{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,40px)}
+.form h3{font-size:27px;margin-bottom:6px}.form .note{margin:0 0 20px}
+.stack{display:grid;gap:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}
+.form label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.form input,.form select,.form textarea{font:400 15.5px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+.form textarea{resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.form .bad{border-color:#C0412C}
+.hp{position:absolute;left:-9999px}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:22px}
+.form-msg{font-weight:600;font-size:14px}.form-msg.ok{color:var(--ok)}.form-msg.err{color:#C0412C}
+
+/* Estado do projeto */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:48px}.two .sub-h{margin-top:0}
+.rows li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:15px}
+.st{font:700 10.5px var(--sans);font-style:normal;letter-spacing:.07em;text-transform:uppercase;padding:5px 10px;border-radius:6px;background:var(--gold-soft);color:#8A5F12;white-space:nowrap}
+.st.ok{background:var(--ok-bg);color:var(--ok)}.st.wip{background:var(--gold-soft);color:#8A5F12}.st.todo{background:#EDF0F4;color:var(--muted)}
+.layers{display:grid;gap:10px}
+.layers li{display:grid;grid-template-columns:230px 1fr;gap:20px;padding:18px 24px;border:1px solid var(--line);border-radius:14px;background:var(--card)}
+.layers b{font:600 16px var(--sans)}.layers span{color:var(--muted);font-size:15px}
+.layers li:first-child{background:var(--navy);color:#fff;border-color:var(--navy)}.layers li:first-child span{color:#B8C4D2}
+
+/* Parceiros */
+.invite{text-align:center;color:#fff;padding:clamp(64px,9vw,120px) var(--pad);
+  background:radial-gradient(700px 400px at 15% 0,rgba(31,111,168,.4),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2))}
+.invite h2{max-width:20ch;margin:0 auto 20px}
+.invite>p{max-width:62ch;margin:0 auto 36px;color:#C5D0DC}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:980px;margin:0 auto 44px;text-align:left}
+.pillars li{border-top:1px solid var(--gold);padding-top:16px;color:#B8C4D2;font-size:15px}
+.pillars b{display:block;font:600 18px var(--sans);color:#fff;margin-bottom:6px}
+.form.dark{max-width:860px;margin:0 auto;text-align:left;background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16)}
+.form.dark label{color:#B8C4D2}
+.form.dark input,.form.dark select,.form.dark textarea{background:rgba(8,25,43,.6);border-color:rgba(255,255,255,.18);color:#fff}
+.form.dark option{color:#000}
+
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:36px var(--pad);background:var(--navy);color:#9FB0C2;font-size:13.5px}
+.foot p{max-width:60ch}
+
+.inline{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}.inline:hover{color:#8A5F12}
+/* Cartões clicáveis + janela de detalhes */
+.unit{cursor:pointer}
+.more{all:unset;box-sizing:border-box;cursor:pointer;margin-top:14px;font:600 13.5px var(--sans);color:var(--navy2);border-bottom:1px solid var(--gold);align-self:flex-start;padding-bottom:1px}
+.more:hover{color:#8A5F12}.more:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.pill+.more{margin-top:12px}
+dialog{border:0;border-radius:22px;padding:34px;width:min(560px,92vw);background:var(--card);color:var(--ink);box-shadow:0 40px 90px -30px rgba(8,25,43,.6);margin:auto}
+dialog::backdrop{background:rgba(8,25,43,.62);backdrop-filter:blur(3px)}
+dialog[open]{animation:pop .22s ease}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.98)}}
+dialog h3{font-size:32px;margin:6px 0 10px}
+.x{all:unset;position:absolute;top:14px;right:16px;cursor:pointer;font-size:28px;line-height:1;color:var(--muted);padding:6px 10px}.x:focus-visible{outline:2px solid var(--gold)}
+.x:hover{color:var(--navy)}
+.ud-desc{color:var(--muted);margin:16px 0 20px}
+.ud-label{font:700 11px var(--sans);letter-spacing:.12em;text-transform:uppercase;color:#8A5F12;margin-bottom:8px}
+#udList li{padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;display:flex;gap:10px}
+#udList li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold);margin-top:9px;flex:none}
+.ud-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn-line{border-color:var(--line);background:transparent;color:var(--ink)}.btn-line:hover{border-color:var(--navy)}
+@media(max-width:1000px){
+  .nl:not(.keep){display:none}
+  .hero{grid-template-columns:1fr}.panel{max-width:460px}
+  .units,.who,.pillars{grid-template-columns:1fr 1fr}
+  .steps,.steps.five{grid-template-columns:1fr 1fr}
+  .flow{grid-template-columns:1fr}.flow>div{border-right:0;border-bottom:1px solid var(--line)}
+  .demos,.two,.engines{grid-template-columns:1fr}
+}
+@media(max-width:600px){
+  .top .btn{display:none}
+  .units,.who,.pillars,.steps,.steps.five,.grid{grid-template-columns:1fr}
+  .layers li{grid-template-columns:1fr;gap:4px}
+  .search{flex-wrap:wrap;padding:14px}.search input{flex-basis:100%}.search .btn{width:100%}
+  .wordmark{letter-spacing:.2em}
+}
+@media(prefers-reduced-motion:reduce){dialog[open]{animation:none}html{scroll-behavior:auto}.r2,.r3{animation:none}.unit{transition:none}}
+
+/* Cartões de empresas (resultados da pesquisa) */
+.co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.results{max-width:none}.results:not(:empty){grid-template-columns:repeat(3,1fr);gap:20px}
+.co{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.co:hover{box-shadow:0 22px 40px -24px rgba(8,25,43,.35);transform:translateY(-3px)}
+.co-img{aspect-ratio:16/10;background:linear-gradient(160deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--gold);font:500 54px var(--serif)}
+.co-img img{width:100%;height:100%;object-fit:cover}
+.co-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px}
+.co-body small{color:#8A5F12;font-weight:600}.co-body h3{font-size:23px}.co-body p{color:var(--muted);font-size:14.5px}.co-meta{font-size:13px;color:var(--muted)}
+.results .empty{grid-column:1/-1}
+@media(max-width:1000px){.results:not(:empty){grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.results:not(:empty){grid-template-columns:1fr}}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="#inicio" aria-label="NOVARA Global Group"><span class="mark">N</span><span class="wordmark">NOVARA</span></a>
+  <nav class="top-nav">
+    <a class="nl" href="#visao">Visão</a><a class="nl" href="#unidades">Unidades</a><a class="nl" href="business.html">Business</a><a class="nl" href="#humano">Humano</a><a class="nl" href="#transparencia">Projeto</a>
+    <a class="nl keep" href="conta.html">Entrar</a>
+    <button class="lang" id="langBtn" type="button" aria-label="Change language">EN</button>
+    <a class="btn btn-solid" href="conta.html#regForm" data-i18n="register">Registar empresa</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="hero-text">
+      <p class="kicker">Angola, uma visão global</p>
+      <h1>Beyond Business. Beyond Borders.</h1>
+      <p class="lead">Um ecossistema global que conecta empresas, pessoas, conhecimento, tecnologia e oportunidades, para transformar potencial em progresso.</p>
+      <ul class="traits"><li><b>Global</b> Ambição e alcance</li><li><b>Conectado</b> Um ecossistema</li><li><b>Humano</b> Impacto com propósito</li></ul>
+      <div class="cta"><a class="btn btn-solid" href="#unidades">Conheça as unidades</a><a class="btn btn-ghost" href="#business">Explorar negócios</a><a class="btn btn-ghost" href="conta.html#regForm">Registar a minha empresa</a></div>
+    </div>
+    <aside class="panel" aria-hidden="true">
+      <div class="orbit"><span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span><span class="core">N</span></div>
+      <p class="pn">Novara Global Group</p>
+      <ul><li>Business</li><li>Life</li><li>Human Development</li><li>Mobility</li></ul>
+    </aside>
+  </section>
+
+  <section class="sector" id="visao">
+    <div class="sec-head"><p class="kicker">A visão central</p>
+      <h2>Uma estrutura. Múltiplas soluções. Um propósito.</h2>
+      <p class="sub">A Novara nasce com uma visão internacional e uma origem angolana. A estrutura central coordena estratégia, tecnologia, governação, parcerias e padrões comuns. Cada unidade desenvolve serviços próprios e cresce de acordo com a sua capacidade operacional.</p></div>
+    <div class="flow">
+      <div><h3>Problemas fragmentados</h3><p>Pessoas, empresas e instituições têm dificuldade em encontrar parceiros, serviços, conhecimento e oportunidades.</p></div>
+      <div><h3>Conexões limitadas</h3><p>A informação e os recursos existem, mas estão dispersos, pouco acessíveis ou desligados.</p></div>
+      <div class="hl"><h3>Soluções conectadas</h3><p>A Novara aproxima os intervenientes certos e facilita a descoberta, a colaboração e a execução.</p></div>
+    </div>
+    <p class="principle">Princípio orientador: identificar necessidades reais, conectar capacidades e medir resultados.</p>
+    <div class="engines">
+      <article><h3>Motor empresarial</h3><p>Criar negócios sustentáveis, tecnologia, receitas, emprego, investimento e ligações entre mercados.</p></article>
+      <article><h3>Motor humano</h3><p>Ampliar o acesso a educação, saúde, alimentação, desenvolvimento de talentos e inclusão digital.</p></article>
+    </div>
+  </section>
+
+  <section class="sector band" id="unidades">
+    <div class="sec-head"><p class="kicker">Áreas do ecossistema</p><h2>Conheça as unidades Novara</h2>
+      <p class="sub">A marca e a experiência são únicas; cada unidade responde a necessidades específicas. As demonstrações indicam a direção dos serviços e a disponibilidade operacional será identificada com transparência. Novas unidades entram conforme necessidades comprovadas e capacidade de execução.</p></div>
+    <ul class="units">
+      
+      <li class="unit" data-slug="business" data-ico="▦" data-name="Novara Business" data-desc="Marketplace, diretório de empresas, publicidade, serviços empresariais e oportunidades comerciais." data-status="Primeira área prioritária" data-cls="p1" data-href="business.html" data-items="[&quot;Marketplace e diret\u00f3rio de empresas&quot;, &quot;Publicidade e visibilidade&quot;, &quot;Servi\u00e7os empresariais&quot;, &quot;Oportunidades comerciais&quot;]">
+        <span class="ico">▦</span><h3>Novara Business</h3><p>Marketplace, diretório de empresas, publicidade, serviços empresariais e oportunidades comerciais.</p>
+        <span class="pill p1">Primeira área prioritária</span>
+        <button class="more" type="button">Abrir Novara Business</button>
+      </li>
+      
+      <li class="unit" data-slug="life" data-ico="✚" data-name="Novara Life" data-desc="Descoberta de instituições de saúde, escolas, universidades, formação, beleza e bem-estar. Inclui as frentes Health e Education." data-status="Em desenvolvimento" data-cls="p2" data-href="life.html" data-items="[&quot;Institui\u00e7\u00f5es de sa\u00fade&quot;, &quot;Escolas e universidades&quot;, &quot;Forma\u00e7\u00e3o&quot;, &quot;Beleza e bem-estar&quot;]">
+        <span class="ico">✚</span><h3>Novara Life</h3><p>Descoberta de instituições de saúde, escolas, universidades, formação, beleza e bem-estar. Inclui as frentes Health e Education.</p>
+        <span class="pill p2">Em desenvolvimento</span>
+        <button class="more" type="button">Abrir Novara Life</button>
+      </li>
+      
+      <li class="unit" data-slug="mobili" data-ico="↗" data-name="Novara Mobili" data-desc="Mobilidade, transporte executivo, soluções para frotas, aluguer e parceiros de transporte." data-status="Projeto-piloto a estruturar" data-cls="p3" data-href="mobili.html" data-items="[&quot;Transporte executivo&quot;, &quot;Solu\u00e7\u00f5es para frotas&quot;, &quot;Aluguer&quot;, &quot;Parceiros de transporte&quot;]">
+        <span class="ico">↗</span><h3>Novara Mobili</h3><p>Mobilidade, transporte executivo, soluções para frotas, aluguer e parceiros de transporte.</p>
+        <span class="pill p3">Projeto-piloto a estruturar</span>
+        <button class="more" type="button">Abrir Novara Mobili</button>
+      </li>
+      
+      <li class="unit" data-slug="talent" data-ico="✦" data-name="Novara Talent" data-desc="Identificar talento, apoiar ideias, ligar pessoas a mentores, formação, recursos e oportunidades." data-status="Programa a desenvolver" data-cls="p3" data-href="talent.html" data-items="[&quot;Identificar talento&quot;, &quot;Apoiar ideias&quot;, &quot;Mentores e forma\u00e7\u00e3o&quot;, &quot;Recursos e oportunidades&quot;]">
+        <span class="ico">✦</span><h3>Novara Talent</h3><p>Identificar talento, apoiar ideias, ligar pessoas a mentores, formação, recursos e oportunidades.</p>
+        <span class="pill p3">Programa a desenvolver</span>
+        <button class="more" type="button">Abrir Novara Talent</button>
+      </li>
+      
+      <li class="unit" data-slug="property" data-ico="⌂" data-name="Novara Property" data-desc="Imobiliário, divulgação de imóveis, ligação a profissionais e oportunidades do setor." data-status="Expansão futura" data-cls="p4" data-href="property.html" data-items="[&quot;Divulga\u00e7\u00e3o de im\u00f3veis&quot;, &quot;Liga\u00e7\u00e3o a profissionais&quot;, &quot;Oportunidades do setor&quot;]">
+        <span class="ico">⌂</span><h3>Novara Property</h3><p>Imobiliário, divulgação de imóveis, ligação a profissionais e oportunidades do setor.</p>
+        <span class="pill p4">Expansão futura</span>
+        <button class="more" type="button">Abrir Novara Property</button>
+      </li>
+      
+      <li class="unit" data-slug="logistics" data-ico="◎" data-name="Novara Logistics" data-desc="Conectar operadores, empresas e soluções de transporte e distribuição." data-status="Expansão futura" data-cls="p4" data-href="logistics.html" data-items="[&quot;Operadores e empresas&quot;, &quot;Transporte&quot;, &quot;Distribui\u00e7\u00e3o&quot;]">
+        <span class="ico">◎</span><h3>Novara Logistics</h3><p>Conectar operadores, empresas e soluções de transporte e distribuição.</p>
+        <span class="pill p4">Expansão futura</span>
+        <button class="more" type="button">Abrir Novara Logistics</button>
+      </li>
+      
+    </ul>
+  </section>
+
+  <section class="sector" id="business">
+    <div class="sec-head"><p class="kicker">Novara Business</p><h2>Comece por aqui: descubra negócios</h2>
+      <p class="sub">A primeira unidade cria um caso de uso demonstrável: descoberta de empresas, produtos, serviços e projetos; perfis de organizações; e pedidos de contacto, parcerias e manifestações de interesse. A pesquisa abaixo já funciona com a base de dados. <a class="inline" href="business.html">Abrir a Novara Business completa</a></p>
+      <p class="sub">Tem uma empresa? <a class="inline" href="conta.html#regForm">Crie a sua conta e apresente-a aqui</a>.</p></div>
+    <form class="search" id="searchForm" role="search">
+      <label class="sr" for="q">Pesquisar</label>
+      <input id="q" name="q" type="search" autocomplete="off" data-i18n-ph="searchPh" placeholder="Pesquisar empresas, produtos ou serviços...">
+      <button class="btn btn-solid" type="submit" data-i18n="search">Pesquisar</button>
+    </form>
+    <ul class="chips">
+      <li><button class="cat chip" data-cat="comercio">▦ Comércio &amp; Marketplace</button></li><li><button class="cat chip" data-cat="tecnologia">⌘ Tecnologia &amp; Digital</button></li><li><button class="cat chip" data-cat="imobiliario">⌂ Imobiliário</button></li><li><button class="cat chip" data-cat="mobilidade">↗ Mobilidade &amp; Logística</button></li><li><button class="cat chip" data-cat="consultoria">◇ Consultoria &amp; Serviços</button></li><li><button class="cat chip" data-cat="media">◎ Media &amp; Publicidade</button></li>
+    </ul>
+    <div id="results" class="results" aria-live="polite"></div>
+  </section>
+
+  <section class="sector dark" id="humano">
+    <div class="sec-head"><p class="kicker">Desenvolvimento humano</p>
+      <h2>O potencial humano não deve ser limitado pelo lugar onde alguém nasceu.</h2>
+      <p class="sub">A Novara pretende criar pontes entre necessidades, talentos, recursos e oportunidades. A Fundação Novara será uma entidade sem fins lucrativos juridicamente separada, ligada institucionalmente ao grupo, com contas e critérios transparentes.</p></div>
+    <ul class="units">
+      <li class="unit" data-slug="programa" data-ico="♡" data-name="Novara Food" data-desc="Programas de apoio alimentar e segurança alimentar com parceiros locais." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">♡</span><h3>Novara Food</h3><p>Programas de apoio alimentar e segurança alimentar com parceiros locais.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li><li class="unit" data-slug="programa" data-ico="✎" data-name="Novara Education Fund" data-desc="Bolsas, materiais escolares, formação e acesso ao conhecimento." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">✎</span><h3>Novara Education Fund</h3><p>Bolsas, materiais escolares, formação e acesso ao conhecimento.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li><li class="unit" data-slug="programa" data-ico="✚" data-name="Novara Health Support" data-desc="Parcerias para facilitar o acesso a cuidados e informação de saúde verificada." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">✚</span><h3>Novara Health Support</h3><p>Parcerias para facilitar o acesso a cuidados e informação de saúde verificada.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li><li class="unit" data-slug="programa" data-ico="✧" data-name="Novara Talent Fund" data-desc="Apoio a pessoas com ideias, competências e projetos com potencial." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">✧</span><h3>Novara Talent Fund</h3><p>Apoio a pessoas com ideias, competências e projetos com potencial.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li><li class="unit" data-slug="programa" data-ico="⌘" data-name="Novara Digital Inclusion" data-desc="Acesso a ferramentas digitais, competências tecnológicas e conectividade." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">⌘</span><h3>Novara Digital Inclusion</h3><p>Acesso a ferramentas digitais, competências tecnológicas e conectividade.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li><li class="unit" data-slug="programa" data-ico="♧" data-name="Novara Community" data-desc="Iniciativas comunitárias, apoio a famílias e desenvolvimento local." data-status="Programa da Fundação Novara" data-cls="p3" data-href="" data-items="[]"><span class="ico">♧</span><h3>Novara Community</h3><p>Iniciativas comunitárias, apoio a famílias e desenvolvimento local.</p><button class="more" type="button" aria-haspopup="dialog">Ver detalhes</button></li>
+    </ul>
+  </section>
+
+  <section class="sector">
+    <div class="sec-head"><p class="kicker">Quem conectamos</p><h2>Uma infraestrutura de relações e oportunidades</h2>
+      <p class="sub">A Novara serve diferentes participantes, respeitando os seus papéis, necessidades e níveis de acesso.</p></div>
+    <ul class="who">
+      <li><h3>Pessoas e cidadãos</h3><p>Encontrar serviços, informação e oportunidades.</p></li><li><h3>Empresas</h3><p>Apresentar soluções, procurar clientes e parceiros.</p></li><li><h3>Governos e instituições</h3><p>Dar visibilidade a iniciativas, serviços e necessidades públicas.</p></li><li><h3>Investidores</h3><p>Descobrir projetos e estabelecer contacto com promotores.</p></li><li><h3>Profissionais e talentos</h3><p>Apresentar competências e encontrar oportunidades.</p></li><li><h3>Organizações sociais</h3><p>Conectar necessidades comunitárias a recursos e parceiros.</p></li>
+    </ul>
+    <h3 class="sub-h">Uma entrada. Múltiplos caminhos.</h3>
+    <ol class="steps">
+      <li><span class="n">1</span><b>Entrar</b><p>Aceder à plataforma global.</p></li><li><span class="n">2</span><b>Identificar</b><p>Escolher uma necessidade ou área.</p></li><li><span class="n">3</span><b>Descobrir</b><p>Pesquisar organizações, serviços e oportunidades.</p></li><li><span class="n">4</span><b>Conectar</b><p>Solicitar contacto, apresentar proposta ou iniciar colaboração.</p></li>
+    </ol>
+    <p class="principle">Uma identidade central, com perfis, permissões e dados separados conforme a natureza de cada serviço.</p>
+  </section>
+
+  <section class="sector band" id="demo">
+    <div class="sec-head"><p class="kicker">Experimente o conceito</p><h2>Duas demonstrações que já guardam dados</h2>
+      <p class="sub">Os pedidos são gravados na base de dados do projeto. Não introduza informações confidenciais.</p></div>
+    <div class="demos">
+      <form class="form" id="interestForm" data-endpoint="api/register.php" novalidate>
+        <h3>Apresentar uma empresa</h3><p class="note">Registe o interesse da sua empresa no ecossistema.</p>
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="stack">
+          <label><span>Nome de contacto</span><input name="contact_name" required autocomplete="name"></label>
+          <label><span>Nome da empresa / projeto</span><input name="company_name" required autocomplete="organization"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Telefone / WhatsApp</span><input name="phone" type="tel"></label>
+          <label><span>Área de atividade</span><select name="category"><option value="">Selecionar</option>
+            <option value="comercio">Comércio &amp; Marketplace</option><option value="tecnologia">Tecnologia &amp; Digital</option><option value="imobiliario">Imobiliário</option><option value="mobilidade">Mobilidade &amp; Logística</option><option value="consultoria">Consultoria &amp; Serviços</option><option value="media">Media &amp; Publicidade</option></select></label>
+          <label><span>Cidade e país</span><input name="city_country" placeholder="Luanda, Angola"></label>
+          <label><span>O que gostaria de apresentar?</span><textarea name="message" rows="3"></textarea></label>
+        </div>
+        <div class="form-foot"><button class="btn btn-solid" type="submit">Enviar manifestação de interesse</button><p class="form-msg" role="status"></p></div>
+      </form>
+      <form class="form" id="talentForm" data-endpoint="api/submit.php" novalidate>
+        <h3>Apresentar um talento ou projeto</h3><p class="note">Mostre como um talento pode procurar apoio e oportunidades.</p>
+        <input type="hidden" name="kind" value="talent">
+        <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="stack">
+          <label><span>Nome</span><input name="name" required autocomplete="name"></label>
+          <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+          <label><span>Área de talento</span><input name="talent_area"></label>
+          <label><span>O que procura?</span><textarea name="seeking" rows="4" placeholder="Mentoria, formação, financiamento, parceiros…"></textarea></label>
+        </div>
+        <div class="form-foot"><button class="btn btn-solid" type="submit">Enviar pedido de apoio</button><p class="form-msg" role="status"></p></div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sector" id="transparencia">
+    <div class="sec-head"><p class="kicker">Transparência do projeto</p><h2>O que existe e o que precisamos de construir</h2>
+      <p class="sub">Distinguimos a visão, o protótipo, os serviços operacionais e as necessidades de investimento. As fontes de receita serão testadas por unidade e mercado; não assumimos receitas ou procura antes de as validar.</p></div>
+    <div class="two">
+      <div><h3 class="sub-h">Estado de desenvolvimento</h3>
+        <ul class="rows"><li><span>Identidade e visão do grupo</span><em class="st ok">Definido</em></li><li><span>Arquitetura das unidades</span><em class="st ok">Planeada</em></li><li><span>Protótipo público</span><em class="st ok">Demonstrável</em></li><li><span>Marketplace com dados reais</span><em class="st wip">A construir</em></li><li><span>Contas, pagamentos e aplicações</span><em class="st todo">A financiar</em></li><li><span>Fundação e programas</span><em class="st todo">A estruturar</em></li></ul></div>
+      <div><h3 class="sub-h">Onde o investimento será aplicado</h3>
+        <ul class="rows"><li><span>Produto tecnológico e segurança</span><em class="st">Orçamento detalhado</em></li><li><span>Equipa e operações</span><em class="st">Contratação</em></li><li><span>Unidades-piloto e parceiros</span><em class="st">Implementação</em></li><li><span>Programas de impacto humano</span><em class="st">Financiamento dedicado</em></li><li><span>Expansão internacional</span><em class="st">Por etapas</em></li></ul>
+        <p class="note">O financiamento será organizado por fases e ligado a entregáveis verificáveis.</p></div>
+    </div>
+    <h3 class="sub-h">Arquitetura: construída para crescer sem perder unidade</h3>
+    <ul class="layers"><li><b>Experiência global</b><span>Site principal, navegação, pesquisa, idiomas</span></li><li><b>Unidades</b><span>Business, Life, Mobili, Talent e futuras áreas</span></li><li><b>Serviços partilhados</b><span>Identidade, permissões, notificações, pagamentos, suporte</span></li><li><b>Dados e segurança</b><span>Dados por domínio, consentimento, auditoria, proteção</span></li></ul>
+    <p class="note">A escolha técnica final será validada por requisitos de escala, privacidade, segurança e custos.</p>
+    <h3 class="sub-h">Crescer por etapas, validar em cada fase</h3>
+    <ol class="steps five"><li><span class="n">1</span><b>Fundação global</b><p>Identidade, navegação, arquitetura e demonstração.</p></li><li><span class="n">2</span><b>Business piloto</b><p>Perfis, anúncios, pesquisa e conexões.</p></li><li><span class="n">3</span><b>Validação</b><p>Utilizadores-piloto, parceiros, métricas e melhorias.</p></li><li><span class="n">4</span><b>Novas unidades</b><p>Talent e Education; preparar Health com requisitos próprios.</p></li><li><span class="n">5</span><b>Expansão</b><p>Novos países, instituições e áreas de atuação.</p></li></ol>
+    <h3 class="sub-h">Sustentabilidade: várias possibilidades de criação de valor</h3>
+    <ul class="who"><li><h3>Serviços empresariais</h3><p>Planos e ferramentas para organizações.</p></li><li><h3>Publicidade e visibilidade</h3><p>Destaque de empresas, produtos e iniciativas.</p></li><li><h3>Transações e intermediação</h3><p>Comissões ou taxas quando houver transações elegíveis.</p></li><li><h3>Serviços institucionais</h3><p>Soluções e serviços contratados por organizações.</p></li><li><h3>Parcerias e projetos</h3><p>Programas conjuntos com entidades públicas e privadas.</p></li></ul>
+  </section>
+
+  <section class="invite" id="parceiros">
+    <h2>O próximo capítulo começa com parceiros.</h2>
+    <p>Procuramos parceiros estratégicos, investidores, instituições, especialistas e organizações que queiram ajudar a transformar esta visão numa plataforma com resultados reais. A proposta de investimento e o orçamento serão definidos após delimitar o piloto e validar os custos.</p>
+    <ul class="pillars"><li><b>Tecnologia</b>Desenvolvimento, segurança, infraestrutura e produto.</li><li><b>Mercado</b>Empresas-piloto, instituições e utilizadores iniciais.</li><li><b>Capital e execução</b>Recursos, mentoria, governação e capacidade operacional.</li></ul>
+    <form class="form dark" id="partnerForm" data-endpoint="api/submit.php" novalidate>
+      <input type="hidden" name="kind" value="partner">
+      <div class="hp" aria-hidden="true"><label>Website<input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+      <div class="grid">
+        <label><span>Nome</span><input name="name" required autocomplete="name"></label>
+        <label><span>Organização</span><input name="organization" autocomplete="organization"></label>
+        <label><span>Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span>Como quer contribuir?</span><select name="partner_type"><option value="">Selecionar</option><option>Tecnologia</option><option>Mercado</option><option>Capital e execução</option></select></label>
+        <label class="full"><span>Mensagem</span><textarea name="message" rows="3"></textarea></label>
+      </div>
+      <div class="form-foot"><button class="btn btn-gold" type="submit">Iniciar conversa</button><p class="form-msg" role="status"></p></div>
+    </form>
+  </section>
+</main>
+
+<footer class="foot">
+  <a class="brand" href="#inicio"><span class="mark">N</span><span class="wordmark">NOVARA</span></a>
+  <p>Beyond Business. Beyond Borders. Origem angolana, ambição internacional.<br>© 2026 Novara. Todos os direitos reservados. Protótipo demonstrativo, versão inicial.</p>
+</footer>
+<dialog id="unitDialog" aria-labelledby="udName">
+  <button class="x" type="button" id="udClose" aria-label="Fechar">×</button>
+  <span class="ico" id="udIco"></span>
+  <h3 id="udName"></h3>
+  <span class="pill" id="udStatus"></span>
+  <p id="udDesc" class="ud-desc"></p>
+  <div id="udListWrap"><p class="ud-label">O que esta área reúne</p><ul id="udList"></ul></div>
+  <p class="note" id="udNote"></p>
+  <div class="ud-actions"><button class="btn btn-solid" type="button" id="udCta"></button><button class="btn btn-line" type="button" id="udCancel">Fechar</button></div>
+</dialog>
+<script>
+/* Modo demonstração: este site não tem servidor nem base de dados.
+   As chamadas a "api/..." são respondidas aqui com dados FICTÍCIOS; nada é enviado nem guardado num servidor. */
+(() => {
+  const real = window.fetch.bind(window);
+  const U = {
+    business: ['Novara Business', [['comercio','Comércio & Marketplace'],['tecnologia','Tecnologia & Digital'],['imobiliario','Imobiliário'],['mobilidade','Mobilidade & Logística'],['consultoria','Consultoria & Serviços'],['media','Media & Publicidade']]],
+    life: ['Novara Life', [['saude','Instituições de saúde'],['escolas','Escolas'],['universidades','Universidades'],['formacao','Formação'],['beleza-bem-estar','Beleza e bem-estar']]],
+    mobili: ['Novara Mobili', [['transporte-executivo','Transporte executivo'],['frotas','Soluções para frotas'],['aluguer','Aluguer'],['parceiros-transporte','Parceiros de transporte']]],
+    talent: ['Novara Talent', [['ideias-projetos','Ideias e projetos'],['profissionais','Profissionais'],['mentores-formadores','Mentores e formadores'],['recrutamento','Empresas que recrutam']]],
+    property: ['Novara Property', [['imoveis','Divulgação de imóveis'],['profissionais-imobiliarios','Profissionais do setor'],['promotores','Promotores e proprietários']]],
+    logistics: ['Novara Logistics', [['operadores','Operadores de transporte'],['distribuicao','Empresas de distribuição'],['parceiros-distribuicao','Parceiros de distribuição']]]
+  };
+  const F = {
+    business: [],
+    life: [['services','Serviços oferecidos','textarea'],['hours','Horário de funcionamento','text'],['address','Morada','text']],
+    mobili: [['fleet_size','Tamanho da frota','number'],['vehicle_types','Tipos de veículos','text'],['zones','Zonas de atuação','text']],
+    talent: [['skills','Competências','textarea'],['seeking','O que procura','textarea'],['offering','O que oferece','textarea']],
+    property: [['operation','Operação','select',['Venda','Aluguer','Venda e aluguer']],['property_types','Tipos de imóvel','text'],['location','Localização','text'],['price_range','Faixa de preços','text']],
+    logistics: [['operation_type','Tipo de operação','text'],['routes','Rotas e zonas','text'],['capacity','Capacidade','text']]
+  };
+  const D = ' (perfil de exemplo, dados fictícios)';
+  const mk = r => ({ id: r[0], unit: r[1], cat: r[2], name: r[3], description: r[4] + D, city: r[5], country: r[6], det: r[7] });
+  const C = [
+    [1,'business','comercio','Exemplo Comércio Geral','Loja fictícia que mostra como uma empresa de comércio aparece no diretório.','Luanda','Angola',[]],
+    [2,'business','tecnologia','Exemplo Soluções Digitais','Empresa fictícia de tecnologia, usada para mostrar um perfil com descrição e contactos.','Luanda','Angola',[]],
+    [3,'business','consultoria','Exemplo Consultoria','Consultora fictícia: apoio empresarial e serviços especializados.','Benguela','Angola',[]],
+    [4,'business','media','Exemplo Media & Publicidade','Agência fictícia de comunicação e promoção de marcas.','Huambo','Angola',[]],
+    [5,'life','saude','Exemplo Clínica','Instituição de saúde fictícia para demonstrar a Novara Life.','Luanda','Angola',[['Serviços oferecidos','Consultas e exames (exemplo)'],['Horário de funcionamento','Seg a Sex, 8h às 18h (exemplo)'],['Morada','Rua Exemplo, 123']]],
+    [6,'life','escolas','Exemplo Escola','Escola fictícia, só para mostrar como as instituições de ensino aparecem.','Lubango','Angola',[['Serviços oferecidos','Ensino básico e secundário (exemplo)'],['Horário de funcionamento','Seg a Sex, 7h às 17h (exemplo)']]],
+    [7,'life','beleza-bem-estar','Exemplo Espaço Bem-Estar','Espaço fictício de beleza e bem-estar.','Luanda','Angola',[['Serviços oferecidos','Cabeleireiro, massagens (exemplo)']]],
+    [8,'mobili','transporte-executivo','Exemplo Transporte Executivo','Operador fictício de transporte executivo.','Luanda','Angola',[['Tipos de veículos','Berlinas e minibus (exemplo)'],['Zonas de atuação','Grande Luanda (exemplo)']]],
+    [9,'mobili','frotas','Exemplo Gestão de Frotas','Empresa fictícia de soluções para frotas.','Luanda','Angola',[['Tamanho da frota','40'],['Zonas de atuação','Nacional (exemplo)']]],
+    [10,'talent','profissionais','Exemplo Talento: Designer','Perfil fictício de um profissional que procura oportunidades.','Luanda','Angola',[['Competências','Design gráfico, identidade visual (exemplo)'],['O que procura','Projetos e mentoria (exemplo)']]],
+    [11,'talent','ideias-projetos','Exemplo Projeto Social','Ideia fictícia que procura mentores e recursos.','Huambo','Angola',[['O que procura','Mentores e financiamento inicial (exemplo)'],['O que oferece','Impacto local e voluntariado (exemplo)']]],
+    [12,'property','imoveis','Exemplo Imóveis','Anúncio fictício, só para mostrar a Novara Property.','Luanda','Angola',[['Operação','Venda e aluguer'],['Tipos de imóvel','Apartamentos e moradias (exemplo)'],['Localização','Luanda (exemplo)']]],
+    [13,'logistics','operadores','Exemplo Operador Logístico','Operador fictício de transporte e distribuição.','Luanda','Angola',[['Tipo de operação','Distribuição urbana (exemplo)'],['Rotas e zonas','Luanda e arredores (exemplo)']]]
+  ].map(mk);
+  // Perfis "em análise" para o administrador aprovar (depois de aprovados aparecem no diretório)
+  const P = [
+    [101,'business','comercio','Exemplo Padaria Central','Padaria fictícia à espera de aprovação.','Luanda','Angola',[]],
+    [102,'life','formacao','Exemplo Centro de Formação','Centro de formação fictício à espera de aprovação.','Benguela','Angola',[['Serviços oferecidos','Cursos de informática e línguas (exemplo)']]],
+    [103,'mobili','aluguer','Exemplo Aluguer de Viaturas','Empresa fictícia de aluguer à espera de aprovação.','Luanda','Angola',[['Tamanho da frota','15'],['Tipos de veículos','Ligeiros e carrinhas (exemplo)']]]
+  ].map(mk);
+  const svg = (t, c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="${c}"/><text x="240" y="195" font-family="Georgia" font-size="64" fill="#D4A24C" text-anchor="middle">${t}</text></svg>`);
+  const PH = [{ id: 1, company_id: 101, file_name: 'x', caption: 'Fachada', company: 'Exemplo Padaria Central', thumb: svg('Foto 1', '#0F3250') },
+              { id: 2, company_id: 102, file_name: 'y', caption: 'Sala de aulas', company: 'Exemplo Centro de Formação', thumb: svg('Foto 2', '#08192B') }];
+  const R = [
+    { id: 1, kind: 'talent', unit_slug: null, name: 'Ana (exemplo)', email: 'ana@exemplo.demo', organization: null, message: 'Procuro mentoria na área de design.', extra: '{"talent_area":"Design"}', is_read: 0, created_at: '2026-12-17 10:21:00', company: null },
+    { id: 2, kind: 'partner', unit_slug: null, name: 'Bruno (exemplo)', email: 'bruno@exemplo.demo', organization: 'Exemplo Tech', message: 'Queremos apoiar com tecnologia.', extra: '{"partner_type":"Tecnologia"}', is_read: 0, created_at: '2026-12-16 15:02:00', company: null },
+    { id: 3, kind: 'unit', unit_slug: 'life', name: 'Carla (exemplo)', email: 'carla@exemplo.demo', organization: 'Exemplo Clínica', message: 'Tenho interesse em acompanhar: Novara Life.', extra: null, is_read: 0, created_at: '2026-12-15 09:40:00', company: null },
+    { id: 4, kind: 'company_message', unit_slug: 'life', name: 'David (exemplo)', email: 'david@exemplo.demo', organization: null, message: 'Têm vaga para consulta esta semana?', extra: null, is_read: 1, created_at: '2026-12-14 18:12:00', company: 'Exemplo Clínica' }
+  ];
+  const MSG = [{ name: 'Eva (exemplo)', email: 'eva@exemplo.demo', message: 'Boa tarde! Gostava de saber os vossos horários.', created_at: '2026-12-17 11:05:00' },
+               { name: 'Filipe (exemplo)', email: 'filipe@exemplo.demo', message: 'Podem enviar um orçamento?', created_at: '2026-12-15 16:30:00' }];
+
+  const KEY = 'nvdemo';
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const S = load();
+  S.co = S.co || { id: 201, unit: 'life', name: 'A minha empresa (exemplo)', description: '', category_id: 0, city: '', country: '', phone: '', public_email: '', website: '', details: {}, status: 'pending', review_note: null };
+  S.cst = S.cst || {}; S.ph = S.ph || {}; S.rd = S.rd || {};
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  let photos = [];   // fotos da demo ficam só na memória desta página
+  const status = c => S.cst[c.id] || (P.includes(c) ? 'pending' : 'approved');
+  const visible = () => [...C, ...P.filter(c => status(c) === 'approved')];
+  const catName = (u, s) => ((U[u][1].find(c => c[0] === s) || [])[1]) || '';
+  const catId = (u, s) => U[u][1].findIndex(c => c[0] === s) + 1;
+  const out = (d, s = 200) => new Promise(r => setTimeout(() => r(new Response(JSON.stringify(d), { status: s, headers: { 'Content-Type': 'application/json' } })), 150));
+  const body = init => { try { return JSON.parse(init.body); } catch { return {}; } };
+  const needs = role => (S.user && S.user.role === role) ? null : out({ ok: false, error: 'auth' }, 401);
+  const publicUser = () => S.user ? { ...S.user } : null;
+
+  const companyPayload = () => {
+    const c = S.co, un = c.unit;
+    return { ok: true,
+      company: { ...c, unit_name: U[un][0] },
+      categories: U[un][1].map((x, i) => ({ id: i + 1, slug: x[0], name_pt: x[1] })),
+      fields: F[un].map(f => ({ key: f[0], label: f[1], type: f[2], options: f[3] })),
+      photos: photos.map(p => ({ ...p })), messages: MSG, max_photos: 12 };
+  };
+  const admC = c => ({ id: c.id, name: c.name, unit_slug: c.unit, description: c.description, city: c.city, country: c.country, phone: '', public_email: '', website: '',
+    details: c.det.map(d => d[0] + ': ' + d[1]), status: status(c), account_email: 'conta' + c.id + '@demo.exemplo', category: catName(c.unit, c.cat) });
+
+  window.NovaraDemo = { enter(role) {
+    S.user = role === 'admin' ? { id: 900, email: 'admin@demo.exemplo', role: 'admin' } : { id: 800, email: 'empresa@demo.exemplo', role: 'company' };
+    save(); location.href = role === 'admin' ? 'admin.html' : 'painel.html';
+  } };
+
+  window.fetch = (input, init = {}) => {
+    const url = typeof input === 'string' ? input : input.url;
+    const m = url.match(/(?:^|\/)api\/([a-z_]+)\.php(?:\?(.*))?$/);
+    if (!m) return real(input, init);
+    const p = new URLSearchParams(m[2] || ''), post = (init.method || 'GET') === 'POST', act = p.get('action');
+    switch (m[1]) {
+      case 'auth': {
+        if (act === 'me') return out({ ok: true, csrf: 'demo', user: publicUser() });
+        const b = body(init);
+        if (act === 'login') { S.user = { id: 800, email: b.email || 'empresa@demo.exemplo', role: 'company' }; save(); return out({ ok: true, csrf: 'demo', user: publicUser() }); }
+        if (act === 'register') {
+          S.co = { ...S.co, name: b.company_name || S.co.name, unit: U[b.unit] ? b.unit : 'life', category_id: +b.category_id || 0, status: 'pending' };
+          S.user = { id: 800, email: b.email || 'empresa@demo.exemplo', role: 'company' }; save(); return out({ ok: true, csrf: 'demo', user: publicUser() });
+        }
+        if (act === 'logout') { S.user = null; photos = []; save(); return out({ ok: true }); }
+        return out({ ok: false }, 400);
+      }
+      case 'units':
+        if (p.get('unit')) return out({ ok: true, categories: (U[p.get('unit')] || [, []])[1].map((c, i) => ({ id: i + 1, slug: c[0], name_pt: c[1], name_en: c[1] })) });
+        return out({ ok: true, units: Object.entries(U).map(([slug, v]) => ({ slug, name: v[0] })) });
+      case 'company': {
+        const no = needs('company'); if (no) return no;
+        if (post) {
+          const b = body(init);
+          if (!String(b.name || '').trim()) return out({ ok: false, error: 'name' }, 422);
+          Object.assign(S.co, { name: b.name, description: b.description || '', category_id: +b.category_id || 0, city: b.city || '', country: b.country || '',
+            phone: b.phone || '', public_email: b.public_email || '', website: b.website || '', details: b.details || {}, status: 'pending' });
+          save();
+        }
+        return out(companyPayload());
+      }
+      case 'photos': {
+        const no = needs('company'); if (no) return no;
+        if (act === 'upload') {
+          const fd = init.body, f = fd && fd.get && fd.get('photo');
+          if (!f || !f.size) return out({ ok: false, error: 'upload' }, 422);
+          if (f.size > 5 * 1024 * 1024) return out({ ok: false, error: 'too_big' }, 422);
+          if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return out({ ok: false, error: 'type' }, 422);
+          if (photos.length >= 12) return out({ ok: false, error: 'limit' }, 422);
+          return new Promise(res => { const fr = new FileReader();
+            fr.onload = () => { const id = Date.now(); photos.push({ id, url: fr.result, thumb: fr.result, caption: fd.get('caption') || null, status: 'pending', is_cover: 0 }); res(out({ ok: true })); };
+            fr.onerror = () => res(out({ ok: false, error: 'upload' }, 422)); fr.readAsDataURL(f); });
+        }
+        const id = body(init).photo_id;
+        if (act === 'delete') photos = photos.filter(x => x.id !== id);
+        if (act === 'cover') photos.forEach(x => { x.is_cover = x.id === id ? 1 : 0; });
+        return out({ ok: true });
+      }
+      case 'admin': {
+        const no = needs('admin'); if (no) return no;
+        if (post) {
+          const b = body(init);
+          if (act === 'company') S.cst[b.id] = { approve: 'approved', reject: 'rejected', suspend: 'suspended' }[b.decision] || status({ id: b.id });
+          if (act === 'photo') S.ph[b.id] = 1;
+          if (act === 'read') S.rd[b.id] = 1;
+          save(); return out({ ok: true });
+        }
+        const all = [...C, ...P], st = p.get('status') || 'pending';
+        const phs = PH.filter(x => !S.ph[x.id]);
+        const reqs = R.map(r => ({ ...r, is_read: S.rd[r.id] ? 1 : r.is_read }));
+        return out({ ok: true, status: st, companies: all.filter(c => status(c) === st).map(admC), photos: phs, requests: reqs,
+          counts: { companies_pending: all.filter(c => status(c) === 'pending').length, photos_pending: phs.length, requests_unread: reqs.filter(r => !r.is_read).length, companies_total: all.length } });
+      }
+      case 'search': {
+        const list = visible();
+        if (p.get('id')) {
+          const c = list.find(x => x.id === +p.get('id'));
+          if (!c) return out({ ok: false, error: 'not_found' }, 404);
+          return out({ ok: true, company: { id: c.id, name: c.name, unit: c.unit, unit_name: U[c.unit][0], category: catName(c.unit, c.cat), description: c.description, city: c.city, country: c.country,
+            phone: '', public_email: '', website: '', details: c.det.map(([label, value]) => ({ label, value })), photos: [] } });
+        }
+        const q = (p.get('q') || '').toLowerCase(), cat = p.get('category') || '', unit = p.get('unit') || 'business';
+        return out({ ok: true, results: list.filter(c => c.unit === unit && (!cat || c.cat === cat) && (!q || (c.name + ' ' + c.description).toLowerCase().includes(q)))
+          .map(c => ({ id: c.id, name: c.name, description: c.description.slice(0, 160), city: c.city, country: c.country, category: catName(c.unit, c.cat), thumb: null })) });
+      }
+      case 'submit': case 'register': return out({ ok: true });
+      default: return out({ ok: false, error: 'demo' }, 404);
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.createElement('div');
+    b.setAttribute('role', 'note');
+    b.textContent = 'Versão de demonstração: dados fictícios, e nada é enviado ou guardado num servidor.';
+    b.style.cssText = 'background:#F6E9CF;color:#6B4A0F;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px';
+    document.body.prepend(b);
+  });
+})();
+
+</script>
+<script>
+(() => {
+  const T = {
+    pt: {},
+    en: {
+      register:'Register company', kicker:'Global business ecosystem',
+      title:'We connect businesses. We create possibilities.',
+      lead:'NOVARA brings together companies, entrepreneurs, professionals and clients. Discover businesses, showcase your services and find new opportunities in one place.',
+      explore:'Explore businesses', present:'Showcase your company',
+      search:'Search', searchLabel:'Search', searchPh:'Search companies, products or services...',
+      exploreTitle:'Explore the ecosystem',
+      exploreSub:'A starting point to discover companies, products, services and opportunities across sectors.',
+      c1:'Commerce & Marketplace', c1d:'Products, suppliers and business opportunities.',
+      c2:'Technology & Digital', c2d:'Digital solutions, technology and innovation.',
+      c3:'Real Estate', c3d:'Properties, land and related services.',
+      c4:'Mobility & Logistics', c4d:'Transport, mobility and distribution solutions.',
+      c5:'Consulting & Services', c5d:'Business support and specialised services.',
+      c6:'Media & Advertising', c6d:'Visibility, communication and brand promotion.',
+      featTitle:'Featured businesses',
+      featSub:'This area will be filled with real companies and offers as the first participants join.',
+      p1t:'Your company could be here', p1d:'Showcase your company to NOVARA visitors. Demo profiles do not represent participating companies.',
+      p2t:'Publish your services', p2d:"Let's test the demand for services and quote requests.",
+      p3t:'Find new opportunities', p3d:'Discover potential clients, suppliers and partners. Let’s build opportunities together.',
+      invTitle:"Let's build opportunities together.",
+      invText:'NOVARA is starting its validation phase. We are looking for companies, professionals and partners interested in testing the platform and helping shape it.',
+      join:'I want to take part',
+      formTitle:'Showcase your company.',
+      formSub:'We are collecting expressions of interest for the pilot phase. Fill in the form to join the first NOVARA community.',
+      fContact:'Full name', fCompany:'Company / project name', fPhone:'Phone / WhatsApp',
+      fArea:'Field of activity', fSelect:'Select', fCity:'City and country',
+      fMsg:'What would you like to showcase on NOVARA?',
+      fNote:'Demo prototype. Do not enter confidential information.',
+      fSend:'Send expression of interest', footNote:'Early prototype for validation.',
+      okSent:'Thank you! This is a demo: no data was saved.',
+      errForm:'Please fill in your name, company and a valid email.',
+      errServer:'Something went wrong. Please try again.',
+      none:'No businesses listed yet. Be one of the first to join the pilot.',
+      searching:'Searching…'
+    }
+  };
+  const PT_MSG = {
+    okSent:'Obrigado! Isto é uma demonstração: nenhum dado foi guardado.',
+    errForm:'Preencha o nome, a empresa e um email válido.',
+    errServer:'Algo correu mal. Tente novamente.',
+    none:'Ainda não há negócios listados. Seja um dos primeiros a aderir à fase-piloto.',
+    searching:'A pesquisar…'
+  };
+
+  let lang = localStorage.getItem('novara_lang') || 'pt';
+  const $ = (s, r = document) => r.querySelector(s);
+  const msg = k => (lang === 'en' ? T.en[k] : PT_MSG[k]);
+
+  // Guarda o texto original em PT
+  document.querySelectorAll('[data-i18n]').forEach(el => T.pt[el.dataset.i18n] = el.textContent);
+  document.querySelectorAll('[data-i18n-ph]').forEach(el => T.pt[el.dataset.i18nPh] = el.placeholder);
+
+  function applyLang() {
+    document.documentElement.lang = lang;
+    document.querySelectorAll('[data-i18n]').forEach(el => {
+      el.textContent = T[lang][el.dataset.i18n] ?? T.pt[el.dataset.i18n];
+    });
+    document.querySelectorAll('[data-i18n-ph]').forEach(el => {
+      el.placeholder = T[lang][el.dataset.i18nPh] ?? T.pt[el.dataset.i18nPh];
+    });
+    const lb = $('#langBtn'); if (lb) lb.textContent = lang === 'pt' ? 'EN' : 'PT';
+  }
+  $('#langBtn')?.addEventListener('click', () => {
+    lang = lang === 'pt' ? 'en' : 'pt';
+    localStorage.setItem('novara_lang', lang);
+    applyLang();
+  });
+  applyLang();
+
+  // Pesquisa
+  const results = $('#results');
+  const card = c => `<a class="co" href="empresa.html?id=${c.id}"><div class="co-img">${c.thumb
+      ? `<img src="${esc(c.thumb)}" alt="" loading="lazy">` : `<span>${esc((c.name || 'N')[0])}</span>`}</div>
+      <div class="co-body"><small>${esc(c.category || '')}</small><h3>${esc(c.name)}</h3><p>${esc(c.description || '')}</p>
+      <span class="co-meta">${esc([c.city, c.country].filter(Boolean).join(', '))}</span></div></a>`;
+  async function search(q = '', category = '') {
+    if (!results) return;
+    results.innerHTML = `<p class="empty">${msg('searching')}</p>`;
+    try {
+      const p = new URLSearchParams({ q, category, lang, unit: 'business' });
+      const r = await fetch('api/search.php?' + p);
+      const d = await r.json();
+      if (!d.ok) throw 0;
+      results.innerHTML = d.results.length ? d.results.map(card).join('') : `<p class="empty">${msg('none')}</p>`;
+    } catch { results.innerHTML = `<p class="empty">${msg('errServer')}</p>`; }
+  }
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+  $('#searchForm')?.addEventListener('submit', e => {
+    e.preventDefault();
+    document.querySelectorAll('.cat.on').forEach(c => c.classList.remove('on'));
+    search($('#q').value.trim());
+  });
+  document.querySelectorAll('.cat').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.cat.on').forEach(c => c.classList.remove('on'));
+    btn.classList.add('on');
+    search('', btn.dataset.cat);
+    $('#searchForm').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }));
+
+  // Unidades e programas: janela de detalhes
+  const dlg = $('#unitDialog');
+  if (dlg) (() => {
+  let current = null;
+  function openUnit(li) {
+    const d = li.dataset;
+    current = d.slug;
+    $('#udIco').textContent = d.ico;
+    $('#udName').textContent = d.name;
+    const st = $('#udStatus'); st.textContent = d.status; st.className = 'pill ' + d.cls;
+    $('#udDesc').textContent = d.desc;
+    const items = JSON.parse(d.items || '[]');
+    $('#udList').innerHTML = items.map(i => `<li>${esc(i)}</li>`).join('');
+    $('#udListWrap').hidden = !items.length;
+    const biz = d.slug === 'business';
+    $('#udNote').textContent = biz
+      ? 'Já pode pesquisar negócios e categorias nesta primeira área.'
+      : 'Esta área ainda não está operacional. A disponibilidade será identificada com transparência.';
+    $('#udCta').textContent = biz ? 'Explorar negócios' : 'Quero acompanhar esta área';
+    dlg.showModal();
+  }
+  document.querySelectorAll('.unit[data-slug]').forEach(li => {
+    li.addEventListener('click', e => {
+      if (li.dataset.href) { location.href = li.dataset.href; return; }
+      openUnit(li);
+    });
+  });
+  const closeDlg = () => dlg.close();
+  $('#udClose').addEventListener('click', closeDlg);
+  $('#udCancel').addEventListener('click', closeDlg);
+  dlg.addEventListener('click', e => { if (e.target === dlg) closeDlg(); });
+  $('#udCta').addEventListener('click', () => {
+    const name = $('#udName').textContent;
+    closeDlg();
+    if (current === 'business') {
+      $('#business').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => $('#q').focus({ preventScroll: true }), 500);
+    } else {
+      const f = $('#partnerForm');
+      f.elements.message.value = `Tenho interesse em acompanhar: ${name}.`;
+      $('#parceiros').scrollIntoView({ behavior: 'smooth' });
+      setTimeout(() => f.elements.name.focus({ preventScroll: true }), 500);
+    }
+  });
+
+  })();
+
+  // Formulários (empresa, talento, parceiros)
+  document.querySelectorAll('form[data-endpoint]').forEach(form => {
+    const out = form.querySelector('.form-msg');
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      out.className = 'form-msg'; out.textContent = '';
+      form.querySelectorAll('.bad').forEach(i => i.classList.remove('bad'));
+      const data = Object.fromEntries(new FormData(form));
+      const bad = [...form.querySelectorAll('[required]')].filter(i => !i.value.trim()).map(i => i.name);
+      if (!/^\S+@\S+\.\S+$/.test(data.email || '')) bad.push('email');
+      if (bad.length) {
+        bad.forEach(k => form.elements[k].classList.add('bad'));
+        out.classList.add('err'); out.textContent = msg('errForm'); return;
+      }
+      const btn = form.querySelector('button[type=submit]'); btn.disabled = true;
+      try {
+        const r = await fetch(form.dataset.endpoint, {
+          method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data)
+        });
+        const d = await r.json();
+        if (!d.ok) throw 0;
+        form.reset(); out.classList.add('ok'); out.textContent = msg('okSent');
+      } catch { out.classList.add('err'); out.textContent = msg('errServer'); }
+      btn.disabled = false;
+    });
+  });
+})();
+
+</script>
+</body>
+</html>

@@ -1,0 +1,501 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet"><style>
+/* Novara Business — mesma linguagem visual da Novara Global Group (azul-marinho, dourado, cartões brancos) */
+:root{
+  --navy:#08192B; --navy2:#0F3250; --gold:#D4A24C; --gold-soft:#F6E9CF;
+  --bg:#F4F6F9; --card:#FFFFFF; --ink:#0E1E30; --muted:#5C6B7C; --line:#DCE3EB; --ok:#2F7A52;
+  --serif:'Newsreader',Georgia,'Times New Roman',serif;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+  --pad:clamp(20px,5vw,80px); --r:18px;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}ul{list-style:none;padding:0}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.1;letter-spacing:-.01em}
+
+.top{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;padding:14px var(--pad);
+  background:rgba(8,25,43,.92);backdrop-filter:blur(14px);border-bottom:1px solid rgba(212,162,76,.18);color:#fff}
+.brand{display:flex;align-items:center;gap:12px}
+.mark{display:grid;place-items:center;width:38px;height:38px;border:1px solid var(--gold);border-radius:10px;font:500 23px/1 var(--serif);color:var(--gold)}
+.wordmark{font-weight:700;letter-spacing:.3em;font-size:14px;color:#fff}
+.top-nav{display:flex;align-items:center;gap:22px}
+.back{font-size:14px;font-weight:500;color:#B8C4D2;transition:color .2s}.back:hover{color:var(--gold)}
+.lang{background:none;border:0;font:600 13px var(--sans);color:#B8C4D2;cursor:pointer;padding:8px}.lang:hover{color:var(--gold)}
+
+.btn{display:inline-block;font:600 15px var(--sans);padding:13px 26px;border-radius:12px;border:1px solid transparent;cursor:pointer;transition:transform .15s,background .2s,border-color .2s}
+.btn:active{transform:translateY(1px)}
+.btn-solid{background:var(--navy);color:#fff}.btn-solid:hover{background:var(--navy2)}
+.top .btn-solid,.hero .btn-solid{background:var(--gold);color:var(--navy)}
+.top .btn-solid:hover,.hero .btn-solid:hover{background:#e2b560}
+.btn-ghost{border-color:rgba(255,255,255,.28);color:#fff;background:transparent}.btn-ghost:hover{border-color:var(--gold);color:var(--gold)}
+.btn-gold{background:var(--gold);color:var(--navy)}.btn-gold:hover{background:#e2b560}
+
+.hero{position:relative;overflow:hidden;color:#fff;display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center;
+  padding:clamp(56px,8vw,120px) var(--pad);
+  background:radial-gradient(900px 500px at 85% 20%,rgba(31,111,168,.45),transparent 60%),linear-gradient(160deg,var(--navy) 30%,var(--navy2))}
+.kicker{font:600 12px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:18px}
+h1{font-size:clamp(40px,5.6vw,76px);max-width:14ch}
+h1::after{content:"";display:block;width:72px;height:2px;background:var(--gold);margin-top:26px}
+.lead{margin:24px 0 32px;max-width:54ch;color:#C5D0DC;font-size:clamp(16px,1.5vw,19px)}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+
+.orbit{position:relative;aspect-ratio:1.25;display:grid;place-items:center;border:1px solid rgba(255,255,255,.16);border-radius:24px;
+  background:rgba(255,255,255,.05);backdrop-filter:blur(10px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6)}
+.ring{position:absolute;border:1px solid var(--gold);border-radius:50%}
+.r1{inset:14% 28%;opacity:.9}.r2{inset:30% 6%;transform:rotate(-20deg);opacity:.55;animation:spin 40s linear infinite}
+.r3{inset:6% 38%;border-color:rgba(255,255,255,.2);animation:spin 60s linear infinite reverse}
+.r2::after{content:"";position:absolute;top:-4px;left:50%;width:8px;height:8px;border-radius:50%;background:var(--gold)}
+.core{position:relative;font:500 clamp(64px,8vw,100px)/1 var(--serif);color:#fff}
+@keyframes spin{to{rotate:360deg}}
+
+.search-wrap{padding:clamp(40px,6vw,72px) var(--pad) 8px}.search-wrap .search,.results{max-width:860px}
+.search{display:flex;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:8px 8px 8px 22px;box-shadow:0 20px 40px -28px rgba(8,25,43,.4)}
+.search input{flex:1;min-width:0;border:0;background:none;font:400 16px var(--sans);color:var(--ink)}
+.search input:focus{outline:none}.search:focus-within{border-color:var(--gold)}
+.results{margin-top:22px;display:grid;gap:12px}.results:empty{display:none}
+.res{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 22px}
+.res h3{font-size:22px}.res small{color:#8A5F12;font-weight:600}.res p{color:var(--muted);margin-top:6px}
+.empty{padding:22px;border:1px dashed var(--gold);border-radius:14px;color:var(--muted);background:var(--gold-soft)}
+
+.sector{padding:clamp(60px,8vw,104px) var(--pad)}
+.sec-head{max-width:720px;margin-bottom:44px}
+h2{font-size:clamp(32px,4.2vw,52px)}.sub{margin-top:16px;color:var(--muted);max-width:66ch}
+
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.cat{all:unset;box-sizing:border-box;display:flex;flex-direction:column;gap:8px;width:100%;height:100%;cursor:pointer;background:var(--card);
+  border:1px solid var(--line);border-radius:var(--r);padding:28px;box-shadow:0 1px 2px rgba(8,25,43,.04);transition:box-shadow .25s,transform .25s,border-color .25s}
+.cat:hover,.cat.on{box-shadow:0 22px 40px -24px rgba(8,25,43,.35);transform:translateY(-3px)}
+.cat.on{border-color:var(--gold)}
+.cat:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.ico{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;background:var(--bg);color:var(--navy2);font-size:18px;margin-bottom:10px}
+.cat strong{font:600 19px var(--sans)}.cat small{color:var(--muted);font-size:14.5px}
+
+.featured{background:#EAEFF5}
+.pilots{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pilot{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:0 1px 2px rgba(8,25,43,.04)}
+.tag{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:6px;background:var(--gold-soft);color:#8A5F12;margin-bottom:20px}
+.pilot h3{font-size:27px;margin-bottom:12px}.pilot p{color:var(--muted);font-size:15px}
+
+.invite{text-align:center;color:#fff;padding:clamp(64px,9vw,120px) var(--pad);
+  background:radial-gradient(700px 400px at 15% 0,rgba(31,111,168,.4),transparent 60%),linear-gradient(160deg,var(--navy),var(--navy2))}
+.invite h2{max-width:20ch;margin:0 auto 20px}.invite p{max-width:62ch;margin:0 auto 32px;color:#C5D0DC}
+
+.partners{max-width:1000px;margin-inline:auto}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,44px)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.full{grid-column:1/-1}
+.form label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+.form input,.form select,.form textarea{font:400 15.5px var(--sans);color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:12px 14px;width:100%}
+.form textarea{resize:vertical}
+.form input:focus,.form select:focus,.form textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.form .bad{border-color:#C0412C}.hp{position:absolute;left:-9999px}
+.note{margin:22px 0;font-size:13px;color:var(--muted)}
+.form-foot{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+.form-msg{font-weight:600;font-size:14px}.form-msg.ok{color:var(--ok)}.form-msg.err{color:#C0412C}
+
+.foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;align-items:center;padding:36px var(--pad);background:var(--navy);color:#9FB0C2;font-size:13.5px}
+.foot nav{display:flex;gap:20px}.foot nav a:hover{color:var(--gold)}.foot .wordmark{color:#fff}
+
+@media(max-width:1000px){.hero{grid-template-columns:1fr}.orbit{max-width:460px}.cats{grid-template-columns:1fr 1fr}.pilots{grid-template-columns:1fr}}
+@media(max-width:600px){.cats,.grid{grid-template-columns:1fr}.wordmark{letter-spacing:.2em}.back{font-size:12px}
+  .search{flex-wrap:wrap;padding:14px}.search input{flex-basis:100%}.search .btn{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.r2,.r3{animation:none}.cat{transition:none}}
+
+/* ===== Páginas das unidades ===== */
+.ucap{position:absolute;bottom:16px;left:0;right:0;text-align:center;font:600 11px var(--sans);letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.pill{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
+.p1{background:var(--navy);color:var(--gold)}.p2{background:#E3F3EA;color:var(--ok)}.p3{background:var(--gold-soft);color:#8A5F12}.p4{background:#EDF0F4;color:var(--muted)}
+.pilots.two{grid-template-columns:repeat(2,1fr)}
+.pilot .ico{margin-bottom:16px}
+.state{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;padding:20px 24px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;background:var(--card);color:var(--muted);font-size:15px;max-width:900px}
+.tags{display:flex;flex-wrap:wrap;gap:10px}
+.tags li{padding:10px 18px;border:1px solid var(--line);border-radius:999px;background:var(--card);font-weight:500;font-size:15px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:0;list-style:none}
+.steps li{padding-top:20px;border-top:2px solid var(--gold)}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--navy);color:var(--gold);font:700 13px var(--sans);margin-bottom:10px}
+.steps b{display:block;font:600 17px var(--sans)}.steps p{color:var(--muted);font-size:14.5px;margin-top:4px}
+.others{display:flex;flex-wrap:wrap;gap:12px}
+.others a{display:inline-flex;align-items:center;gap:10px;padding:12px 20px;border:1px solid var(--line);border-radius:12px;background:var(--card);font-weight:600;font-size:15px;transition:border-color .2s,transform .2s}
+.others a:hover{border-color:var(--gold);transform:translateY(-2px)}
+.others .ico{width:28px;height:28px;margin:0;font-size:14px}
+.band{background:#EAEFF5}
+.form h3{font-size:27px;margin-bottom:6px}
+.form .lead2{color:var(--muted);margin:0 0 22px;font-size:15px}
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr}.pilots.two{grid-template-columns:1fr}}
+@media(max-width:600px){.steps{grid-template-columns:1fr}}
+
+/* ===== Contas, painel, perfis públicos, diretório ===== */
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 0}
+.chip{cursor:pointer;padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:var(--card);font:500 14px var(--sans);color:var(--ink);transition:background .2s,color .2s}
+.chip:hover,.chip.on{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.inline{color:var(--navy2);font-weight:600;border-bottom:1px solid var(--gold)}.inline:hover{color:#8A5F12}
+.co-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:22px}
+.co{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:box-shadow .25s,transform .25s}
+.co:hover{box-shadow:0 22px 40px -24px rgba(8,25,43,.35);transform:translateY(-3px)}
+.co-img{aspect-ratio:16/10;background:linear-gradient(160deg,var(--navy),var(--navy2));display:grid;place-items:center;color:var(--gold);font:500 54px var(--serif)}
+.co-img img{width:100%;height:100%;object-fit:cover}
+.co-body{padding:20px 22px 24px;display:flex;flex-direction:column;gap:6px}
+.co-body small{color:#8A5F12;font-weight:600}.co-body h3{font-size:23px}.co-body p{color:var(--muted);font-size:14.5px}.co-meta{font-size:13px;color:var(--muted)}
+.auth{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;max-width:1000px;margin-inline:auto}
+.auth h2{font-size:32px;margin-bottom:6px}.form .stack,.stack{display:grid;gap:14px}
+.page{padding:clamp(40px,6vw,80px) var(--pad);max-width:1100px;margin-inline:auto}
+.page-head{display:flex;flex-wrap:wrap;gap:14px 24px;justify-content:space-between;align-items:flex-end;margin-bottom:28px}
+.page h1{font-size:clamp(34px,4.6vw,54px);max-width:none;color:var(--ink)}.page h1::after{display:none}
+.block{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,3.5vw,36px);margin-bottom:24px}
+.block h2{font-size:28px;margin-bottom:6px}
+.badge{display:inline-block;font:700 10.5px var(--sans);letter-spacing:.08em;text-transform:uppercase;padding:5px 11px;border-radius:6px}
+.badge.pending{background:var(--gold-soft);color:#8A5F12}.badge.approved{background:#E3F3EA;color:var(--ok)}
+.badge.rejected,.badge.suspended{background:#FBE5E0;color:#C0412C}
+.gallery,.gal{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:18px}
+.ph{margin:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg)}
+.ph img,.gal img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;border-radius:12px}
+.ph img{border-radius:0}
+.ph figcaption{padding:10px;display:grid;gap:8px;font-size:13px}
+.ph-actions{display:flex;gap:8px}.ph-actions button,.mini{cursor:pointer;border:1px solid var(--line);background:var(--card);border-radius:8px;padding:5px 10px;font:600 12px var(--sans)}
+.ph-actions button:hover,.mini:hover{border-color:var(--gold)}
+.msg{padding:14px 0;border-bottom:1px solid var(--line)}.msg p{margin-top:6px;color:var(--muted)}.msg.unread{border-left:3px solid var(--gold);padding-left:12px}
+.dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 24px;margin:20px 0}.dl dt{font-weight:600;color:var(--muted)}.dl dd{margin:0}
+.contacts{display:grid;gap:6px;margin:18px 0}.contacts a{color:var(--navy2);border-bottom:1px solid var(--gold)}
+.desc{max-width:70ch;margin:16px 0;white-space:pre-line}
+#profile h1{color:var(--ink)}#profile .kicker a{border-bottom:1px solid var(--gold)}#profile .lead{color:var(--muted);margin:10px 0}
+.adm{padding:18px 0;border-bottom:1px solid var(--line)}.adm h3{font-size:22px}.adm ul{margin:8px 0 0 18px;list-style:disc;color:var(--muted)}
+.adm-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px;align-items:center}.adm-actions input{flex:1 1 220px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:14px var(--sans)}
+.adm-actions .btn{padding:9px 18px;font-size:14px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+.top-nav .btn{padding:10px 20px}
+@media(max-width:1000px){.co-grid{grid-template-columns:1fr 1fr}.auth{grid-template-columns:1fr}.gallery,.gal{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:600px){.co-grid{grid-template-columns:1fr}.gallery,.gal{grid-template-columns:1fr 1fr}.dl{grid-template-columns:1fr}}
+#photoForm label{display:grid;gap:7px;font-size:13px;font-weight:600;color:var(--muted)}
+#photoForm input{font:400 15px var(--sans);color:var(--ink)}
+
+</style><title>Painel da empresa — Novara</title></head><body>
+<header class="top"><a class="brand" href="index.html" aria-label="Novara"><span class="mark">N</span><span class="wordmark">NOVARA</span></a><nav class="top-nav"><a class="back" href="index.html">← Novara Global Group</a><button class="lang" id="logout" type="button">Sair</button></nav></header>
+<main class="page"><div class="page-head"><div><p class="kicker" id="unitName">Novara</p><h1>Painel da empresa</h1></div>
+ <div><span class="badge pending" id="statusBadge">…</span> <a class="inline" id="viewPublic" href="#" hidden>Ver perfil público</a></div></div>
+<p class="note" id="statusNote" style="margin:-10px 0 24px"></p>
+<form class="form block" id="profileForm" novalidate><h2>Perfil</h2><p class="note">Estas informações aparecem no diretório depois de aprovadas.</p>
+ <div class="grid">
+  <label class="full"><span>Nome</span><input name="name" required maxlength="150"></label>
+  <label class="full"><span>Descrição</span><textarea name="description" rows="4" maxlength="2000"></textarea></label>
+  <label><span>Categoria</span><select name="category_id"></select></label>
+  <label><span>Telefone / WhatsApp</span><input name="phone" maxlength="40"></label>
+  <label><span>Cidade</span><input name="city" maxlength="100"></label>
+  <label><span>País</span><input name="country" maxlength="100"></label>
+  <label><span>Email público</span><input name="public_email" type="email" maxlength="150"></label>
+  <label><span>Site (https://…)</span><input name="website" maxlength="255"></label>
+ </div>
+ <div id="unitFieldsWrap" hidden><h2 style="margin-top:28px">Informação própria desta área</h2><div class="grid" id="unitFields" style="margin-top:14px"></div></div>
+ <div class="form-foot" style="margin-top:24px"><button class="btn btn-solid" type="submit">Guardar e enviar para análise</button><p class="form-msg" id="profileMsg" role="status"></p></div></form>
+<section class="block"><h2>Fotos <small id="photoCount" class="note"></small></h2><p class="note">JPG, PNG ou WebP, até 5 MB. As fotos ficam visíveis depois de aprovadas.</p>
+ <form id="photoForm" class="grid" style="margin-top:16px"><label><span>Foto</span><input type="file" name="photo" accept="image/jpeg,image/png,image/webp"></label><label><span>Legenda (opcional)</span><input name="caption" maxlength="150"></label>
+ <div class="form-foot full"><button class="btn btn-solid" type="submit">Enviar foto</button><p class="form-msg" id="photoMsg" role="status"></p></div></form>
+ <div class="gallery" id="gallery"></div></section>
+<section class="block"><h2>Mensagens recebidas</h2><div id="messages"></div></section>
+</main><footer class="foot"><a class="brand" href="index.html"><span class="mark">N</span><span class="wordmark">NOVARA</span></a><p>Beyond Business. Beyond Borders. © 2026 Novara. Protótipo demonstrativo, versão inicial.</p></footer><script>
+/* Modo demonstração: este site não tem servidor nem base de dados.
+   As chamadas a "api/..." são respondidas aqui com dados FICTÍCIOS; nada é enviado nem guardado num servidor. */
+(() => {
+  const real = window.fetch.bind(window);
+  const U = {
+    business: ['Novara Business', [['comercio','Comércio & Marketplace'],['tecnologia','Tecnologia & Digital'],['imobiliario','Imobiliário'],['mobilidade','Mobilidade & Logística'],['consultoria','Consultoria & Serviços'],['media','Media & Publicidade']]],
+    life: ['Novara Life', [['saude','Instituições de saúde'],['escolas','Escolas'],['universidades','Universidades'],['formacao','Formação'],['beleza-bem-estar','Beleza e bem-estar']]],
+    mobili: ['Novara Mobili', [['transporte-executivo','Transporte executivo'],['frotas','Soluções para frotas'],['aluguer','Aluguer'],['parceiros-transporte','Parceiros de transporte']]],
+    talent: ['Novara Talent', [['ideias-projetos','Ideias e projetos'],['profissionais','Profissionais'],['mentores-formadores','Mentores e formadores'],['recrutamento','Empresas que recrutam']]],
+    property: ['Novara Property', [['imoveis','Divulgação de imóveis'],['profissionais-imobiliarios','Profissionais do setor'],['promotores','Promotores e proprietários']]],
+    logistics: ['Novara Logistics', [['operadores','Operadores de transporte'],['distribuicao','Empresas de distribuição'],['parceiros-distribuicao','Parceiros de distribuição']]]
+  };
+  const F = {
+    business: [],
+    life: [['services','Serviços oferecidos','textarea'],['hours','Horário de funcionamento','text'],['address','Morada','text']],
+    mobili: [['fleet_size','Tamanho da frota','number'],['vehicle_types','Tipos de veículos','text'],['zones','Zonas de atuação','text']],
+    talent: [['skills','Competências','textarea'],['seeking','O que procura','textarea'],['offering','O que oferece','textarea']],
+    property: [['operation','Operação','select',['Venda','Aluguer','Venda e aluguer']],['property_types','Tipos de imóvel','text'],['location','Localização','text'],['price_range','Faixa de preços','text']],
+    logistics: [['operation_type','Tipo de operação','text'],['routes','Rotas e zonas','text'],['capacity','Capacidade','text']]
+  };
+  const D = ' (perfil de exemplo, dados fictícios)';
+  const mk = r => ({ id: r[0], unit: r[1], cat: r[2], name: r[3], description: r[4] + D, city: r[5], country: r[6], det: r[7] });
+  const C = [
+    [1,'business','comercio','Exemplo Comércio Geral','Loja fictícia que mostra como uma empresa de comércio aparece no diretório.','Luanda','Angola',[]],
+    [2,'business','tecnologia','Exemplo Soluções Digitais','Empresa fictícia de tecnologia, usada para mostrar um perfil com descrição e contactos.','Luanda','Angola',[]],
+    [3,'business','consultoria','Exemplo Consultoria','Consultora fictícia: apoio empresarial e serviços especializados.','Benguela','Angola',[]],
+    [4,'business','media','Exemplo Media & Publicidade','Agência fictícia de comunicação e promoção de marcas.','Huambo','Angola',[]],
+    [5,'life','saude','Exemplo Clínica','Instituição de saúde fictícia para demonstrar a Novara Life.','Luanda','Angola',[['Serviços oferecidos','Consultas e exames (exemplo)'],['Horário de funcionamento','Seg a Sex, 8h às 18h (exemplo)'],['Morada','Rua Exemplo, 123']]],
+    [6,'life','escolas','Exemplo Escola','Escola fictícia, só para mostrar como as instituições de ensino aparecem.','Lubango','Angola',[['Serviços oferecidos','Ensino básico e secundário (exemplo)'],['Horário de funcionamento','Seg a Sex, 7h às 17h (exemplo)']]],
+    [7,'life','beleza-bem-estar','Exemplo Espaço Bem-Estar','Espaço fictício de beleza e bem-estar.','Luanda','Angola',[['Serviços oferecidos','Cabeleireiro, massagens (exemplo)']]],
+    [8,'mobili','transporte-executivo','Exemplo Transporte Executivo','Operador fictício de transporte executivo.','Luanda','Angola',[['Tipos de veículos','Berlinas e minibus (exemplo)'],['Zonas de atuação','Grande Luanda (exemplo)']]],
+    [9,'mobili','frotas','Exemplo Gestão de Frotas','Empresa fictícia de soluções para frotas.','Luanda','Angola',[['Tamanho da frota','40'],['Zonas de atuação','Nacional (exemplo)']]],
+    [10,'talent','profissionais','Exemplo Talento: Designer','Perfil fictício de um profissional que procura oportunidades.','Luanda','Angola',[['Competências','Design gráfico, identidade visual (exemplo)'],['O que procura','Projetos e mentoria (exemplo)']]],
+    [11,'talent','ideias-projetos','Exemplo Projeto Social','Ideia fictícia que procura mentores e recursos.','Huambo','Angola',[['O que procura','Mentores e financiamento inicial (exemplo)'],['O que oferece','Impacto local e voluntariado (exemplo)']]],
+    [12,'property','imoveis','Exemplo Imóveis','Anúncio fictício, só para mostrar a Novara Property.','Luanda','Angola',[['Operação','Venda e aluguer'],['Tipos de imóvel','Apartamentos e moradias (exemplo)'],['Localização','Luanda (exemplo)']]],
+    [13,'logistics','operadores','Exemplo Operador Logístico','Operador fictício de transporte e distribuição.','Luanda','Angola',[['Tipo de operação','Distribuição urbana (exemplo)'],['Rotas e zonas','Luanda e arredores (exemplo)']]]
+  ].map(mk);
+  // Perfis "em análise" para o administrador aprovar (depois de aprovados aparecem no diretório)
+  const P = [
+    [101,'business','comercio','Exemplo Padaria Central','Padaria fictícia à espera de aprovação.','Luanda','Angola',[]],
+    [102,'life','formacao','Exemplo Centro de Formação','Centro de formação fictício à espera de aprovação.','Benguela','Angola',[['Serviços oferecidos','Cursos de informática e línguas (exemplo)']]],
+    [103,'mobili','aluguer','Exemplo Aluguer de Viaturas','Empresa fictícia de aluguer à espera de aprovação.','Luanda','Angola',[['Tamanho da frota','15'],['Tipos de veículos','Ligeiros e carrinhas (exemplo)']]]
+  ].map(mk);
+  const svg = (t, c) => 'data:image/svg+xml,' + encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="480" height="360"><rect width="480" height="360" fill="${c}"/><text x="240" y="195" font-family="Georgia" font-size="64" fill="#D4A24C" text-anchor="middle">${t}</text></svg>`);
+  const PH = [{ id: 1, company_id: 101, file_name: 'x', caption: 'Fachada', company: 'Exemplo Padaria Central', thumb: svg('Foto 1', '#0F3250') },
+              { id: 2, company_id: 102, file_name: 'y', caption: 'Sala de aulas', company: 'Exemplo Centro de Formação', thumb: svg('Foto 2', '#08192B') }];
+  const R = [
+    { id: 1, kind: 'talent', unit_slug: null, name: 'Ana (exemplo)', email: 'ana@exemplo.demo', organization: null, message: 'Procuro mentoria na área de design.', extra: '{"talent_area":"Design"}', is_read: 0, created_at: '2026-12-17 10:21:00', company: null },
+    { id: 2, kind: 'partner', unit_slug: null, name: 'Bruno (exemplo)', email: 'bruno@exemplo.demo', organization: 'Exemplo Tech', message: 'Queremos apoiar com tecnologia.', extra: '{"partner_type":"Tecnologia"}', is_read: 0, created_at: '2026-12-16 15:02:00', company: null },
+    { id: 3, kind: 'unit', unit_slug: 'life', name: 'Carla (exemplo)', email: 'carla@exemplo.demo', organization: 'Exemplo Clínica', message: 'Tenho interesse em acompanhar: Novara Life.', extra: null, is_read: 0, created_at: '2026-12-15 09:40:00', company: null },
+    { id: 4, kind: 'company_message', unit_slug: 'life', name: 'David (exemplo)', email: 'david@exemplo.demo', organization: null, message: 'Têm vaga para consulta esta semana?', extra: null, is_read: 1, created_at: '2026-12-14 18:12:00', company: 'Exemplo Clínica' }
+  ];
+  const MSG = [{ name: 'Eva (exemplo)', email: 'eva@exemplo.demo', message: 'Boa tarde! Gostava de saber os vossos horários.', created_at: '2026-12-17 11:05:00' },
+               { name: 'Filipe (exemplo)', email: 'filipe@exemplo.demo', message: 'Podem enviar um orçamento?', created_at: '2026-12-15 16:30:00' }];
+
+  const KEY = 'nvdemo';
+  const load = () => { try { return JSON.parse(sessionStorage.getItem(KEY)) || {}; } catch { return {}; } };
+  const S = load();
+  S.co = S.co || { id: 201, unit: 'life', name: 'A minha empresa (exemplo)', description: '', category_id: 0, city: '', country: '', phone: '', public_email: '', website: '', details: {}, status: 'pending', review_note: null };
+  S.cst = S.cst || {}; S.ph = S.ph || {}; S.rd = S.rd || {};
+  const save = () => { try { sessionStorage.setItem(KEY, JSON.stringify(S)); } catch {} };
+  let photos = [];   // fotos da demo ficam só na memória desta página
+  const status = c => S.cst[c.id] || (P.includes(c) ? 'pending' : 'approved');
+  const visible = () => [...C, ...P.filter(c => status(c) === 'approved')];
+  const catName = (u, s) => ((U[u][1].find(c => c[0] === s) || [])[1]) || '';
+  const catId = (u, s) => U[u][1].findIndex(c => c[0] === s) + 1;
+  const out = (d, s = 200) => new Promise(r => setTimeout(() => r(new Response(JSON.stringify(d), { status: s, headers: { 'Content-Type': 'application/json' } })), 150));
+  const body = init => { try { return JSON.parse(init.body); } catch { return {}; } };
+  const needs = role => (S.user && S.user.role === role) ? null : out({ ok: false, error: 'auth' }, 401);
+  const publicUser = () => S.user ? { ...S.user } : null;
+
+  const companyPayload = () => {
+    const c = S.co, un = c.unit;
+    return { ok: true,
+      company: { ...c, unit_name: U[un][0] },
+      categories: U[un][1].map((x, i) => ({ id: i + 1, slug: x[0], name_pt: x[1] })),
+      fields: F[un].map(f => ({ key: f[0], label: f[1], type: f[2], options: f[3] })),
+      photos: photos.map(p => ({ ...p })), messages: MSG, max_photos: 12 };
+  };
+  const admC = c => ({ id: c.id, name: c.name, unit_slug: c.unit, description: c.description, city: c.city, country: c.country, phone: '', public_email: '', website: '',
+    details: c.det.map(d => d[0] + ': ' + d[1]), status: status(c), account_email: 'conta' + c.id + '@demo.exemplo', category: catName(c.unit, c.cat) });
+
+  window.NovaraDemo = { enter(role) {
+    S.user = role === 'admin' ? { id: 900, email: 'admin@demo.exemplo', role: 'admin' } : { id: 800, email: 'empresa@demo.exemplo', role: 'company' };
+    save(); location.href = role === 'admin' ? 'admin.html' : 'painel.html';
+  } };
+
+  window.fetch = (input, init = {}) => {
+    const url = typeof input === 'string' ? input : input.url;
+    const m = url.match(/(?:^|\/)api\/([a-z_]+)\.php(?:\?(.*))?$/);
+    if (!m) return real(input, init);
+    const p = new URLSearchParams(m[2] || ''), post = (init.method || 'GET') === 'POST', act = p.get('action');
+    switch (m[1]) {
+      case 'auth': {
+        if (act === 'me') return out({ ok: true, csrf: 'demo', user: publicUser() });
+        const b = body(init);
+        if (act === 'login') { S.user = { id: 800, email: b.email || 'empresa@demo.exemplo', role: 'company' }; save(); return out({ ok: true, csrf: 'demo', user: publicUser() }); }
+        if (act === 'register') {
+          S.co = { ...S.co, name: b.company_name || S.co.name, unit: U[b.unit] ? b.unit : 'life', category_id: +b.category_id || 0, status: 'pending' };
+          S.user = { id: 800, email: b.email || 'empresa@demo.exemplo', role: 'company' }; save(); return out({ ok: true, csrf: 'demo', user: publicUser() });
+        }
+        if (act === 'logout') { S.user = null; photos = []; save(); return out({ ok: true }); }
+        return out({ ok: false }, 400);
+      }
+      case 'units':
+        if (p.get('unit')) return out({ ok: true, categories: (U[p.get('unit')] || [, []])[1].map((c, i) => ({ id: i + 1, slug: c[0], name_pt: c[1], name_en: c[1] })) });
+        return out({ ok: true, units: Object.entries(U).map(([slug, v]) => ({ slug, name: v[0] })) });
+      case 'company': {
+        const no = needs('company'); if (no) return no;
+        if (post) {
+          const b = body(init);
+          if (!String(b.name || '').trim()) return out({ ok: false, error: 'name' }, 422);
+          Object.assign(S.co, { name: b.name, description: b.description || '', category_id: +b.category_id || 0, city: b.city || '', country: b.country || '',
+            phone: b.phone || '', public_email: b.public_email || '', website: b.website || '', details: b.details || {}, status: 'pending' });
+          save();
+        }
+        return out(companyPayload());
+      }
+      case 'photos': {
+        const no = needs('company'); if (no) return no;
+        if (act === 'upload') {
+          const fd = init.body, f = fd && fd.get && fd.get('photo');
+          if (!f || !f.size) return out({ ok: false, error: 'upload' }, 422);
+          if (f.size > 5 * 1024 * 1024) return out({ ok: false, error: 'too_big' }, 422);
+          if (!/^image\/(jpeg|png|webp)$/.test(f.type)) return out({ ok: false, error: 'type' }, 422);
+          if (photos.length >= 12) return out({ ok: false, error: 'limit' }, 422);
+          return new Promise(res => { const fr = new FileReader();
+            fr.onload = () => { const id = Date.now(); photos.push({ id, url: fr.result, thumb: fr.result, caption: fd.get('caption') || null, status: 'pending', is_cover: 0 }); res(out({ ok: true })); };
+            fr.onerror = () => res(out({ ok: false, error: 'upload' }, 422)); fr.readAsDataURL(f); });
+        }
+        const id = body(init).photo_id;
+        if (act === 'delete') photos = photos.filter(x => x.id !== id);
+        if (act === 'cover') photos.forEach(x => { x.is_cover = x.id === id ? 1 : 0; });
+        return out({ ok: true });
+      }
+      case 'admin': {
+        const no = needs('admin'); if (no) return no;
+        if (post) {
+          const b = body(init);
+          if (act === 'company') S.cst[b.id] = { approve: 'approved', reject: 'rejected', suspend: 'suspended' }[b.decision] || status({ id: b.id });
+          if (act === 'photo') S.ph[b.id] = 1;
+          if (act === 'read') S.rd[b.id] = 1;
+          save(); return out({ ok: true });
+        }
+        const all = [...C, ...P], st = p.get('status') || 'pending';
+        const phs = PH.filter(x => !S.ph[x.id]);
+        const reqs = R.map(r => ({ ...r, is_read: S.rd[r.id] ? 1 : r.is_read }));
+        return out({ ok: true, status: st, companies: all.filter(c => status(c) === st).map(admC), photos: phs, requests: reqs,
+          counts: { companies_pending: all.filter(c => status(c) === 'pending').length, photos_pending: phs.length, requests_unread: reqs.filter(r => !r.is_read).length, companies_total: all.length } });
+      }
+      case 'search': {
+        const list = visible();
+        if (p.get('id')) {
+          const c = list.find(x => x.id === +p.get('id'));
+          if (!c) return out({ ok: false, error: 'not_found' }, 404);
+          return out({ ok: true, company: { id: c.id, name: c.name, unit: c.unit, unit_name: U[c.unit][0], category: catName(c.unit, c.cat), description: c.description, city: c.city, country: c.country,
+            phone: '', public_email: '', website: '', details: c.det.map(([label, value]) => ({ label, value })), photos: [] } });
+        }
+        const q = (p.get('q') || '').toLowerCase(), cat = p.get('category') || '', unit = p.get('unit') || 'business';
+        return out({ ok: true, results: list.filter(c => c.unit === unit && (!cat || c.cat === cat) && (!q || (c.name + ' ' + c.description).toLowerCase().includes(q)))
+          .map(c => ({ id: c.id, name: c.name, description: c.description.slice(0, 160), city: c.city, country: c.country, category: catName(c.unit, c.cat), thumb: null })) });
+      }
+      case 'submit': case 'register': return out({ ok: true });
+      default: return out({ ok: false, error: 'demo' }, 404);
+    }
+  };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const b = document.createElement('div');
+    b.setAttribute('role', 'note');
+    b.textContent = 'Versão de demonstração: dados fictícios, e nada é enviado ou guardado num servidor.';
+    b.style.cssText = 'background:#F6E9CF;color:#6B4A0F;font:600 13px/1.4 system-ui,sans-serif;text-align:center;padding:8px 16px';
+    document.body.prepend(b);
+  });
+})();
+
+</script><script>
+// Pequeno cliente da API (CSRF + sessão). Usado por conta, painel, empresa e admin.
+const NV = (() => {
+  let token = null;
+  const me = async () => {
+    const r = await fetch('api/auth.php?action=me', { credentials: 'same-origin' });
+    const d = await r.json(); token = d.csrf; return d;
+  };
+  const req = async (url, opts = {}) => {
+    if (!token) await me();
+    opts.headers = { ...(opts.headers || {}), 'X-CSRF-Token': token };
+    opts.credentials = 'same-origin';
+    const r = await fetch(url, opts);
+    let d; try { d = await r.json(); } catch { d = { ok: false, error: 'server' }; }
+    d.status = r.status; return d;
+  };
+  const el = (tag, props = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(props)) {
+      if (k === 'class') n.className = v; else if (k === 'text') n.textContent = v;
+      else if (k.startsWith('on')) n.addEventListener(k.slice(2), v); else if (v !== null && v !== undefined) n.setAttribute(k, v);
+    }
+    kids.flat(Infinity).forEach(c => c != null && n.append(c.nodeType ? c : document.createTextNode(c)));
+    return n;
+  };
+  const ERR = {
+    credentials: 'Email ou palavra-passe incorretos.', rate: 'Demasiadas tentativas. Aguarde alguns minutos.',
+    email_taken: 'Já existe uma conta com este email.', weak_password: 'A palavra-passe precisa de pelo menos 10 caracteres.',
+    invalid_email: 'Email inválido.', invalid_phone: 'Telemóvel inválido. Use o indicativo do país, por exemplo +244 900 000 000.',
+    contact_required: 'Indique um email ou um telemóvel.', account_taken: 'Já existe uma conta com este email ou telemóvel.',
+    invalid_identifier: 'Indique um email válido ou um telemóvel com indicativo (+244…).', invalid_url: 'O endereço do site deve começar por http:// ou https://.',
+    name: 'Indique o nome.', unit: 'Escolha uma área.', category: 'Categoria inválida.', csrf: 'Sessão expirada. Atualize a página.',
+    auth: 'Inicie sessão para continuar.', too_big: 'A foto tem mais de 5 MB.', type: 'Use fotos JPG, PNG ou WebP.',
+    limit: 'Atingiu o limite de fotos.', dimensions: 'Foto demasiado pequena ou demasiado grande.', upload: 'Não foi possível enviar a foto.',
+    no_gd: 'O servidor não tem a extensão GD ativa.', storage: 'Não foi possível guardar a foto no servidor.', invalid: 'Verifique os campos.',
+    server: 'Algo correu mal. Tente novamente.'
+  };
+  return {
+    me, el, err: d => ERR[d && d.error] || ERR.server,
+    get: u => fetch(u, { credentials: 'same-origin' }).then(r => r.json()).catch(() => ({ ok: false, error: 'server' })),
+    post: (u, data) => req(u, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) }),
+    upload: (u, fd) => req(u, { method: 'POST', body: fd }),
+    card: c => {
+      const e = NV.el;
+      return e('a', { class: 'co', href: 'empresa.html?id=' + c.id },
+        e('div', { class: 'co-img' }, c.thumb ? e('img', { src: c.thumb, alt: '', loading: 'lazy' }) : e('span', { text: (c.name || 'N')[0] })),
+        e('div', { class: 'co-body' }, e('small', { text: c.category || '' }), e('h3', { text: c.name }),
+          e('p', { text: c.description || '' }), e('span', { class: 'co-meta', text: [c.city, c.country].filter(Boolean).join(', ') })));
+    }
+  };
+})();
+
+</script><script>
+(async () => {
+  const $ = s => document.querySelector(s), e = NV.el;
+  const me = await NV.me();
+  if (!me.user) return (location.href = 'conta.html');
+  if (me.user.role === 'admin') return (location.href = 'admin.html');
+  const ST = { pending: ['Em análise', 'pending'], approved: ['Publicado', 'approved'], rejected: ['Recusado', 'rejected'], suspended: ['Suspenso', 'suspended'] };
+  const PH = { pending: 'Em análise', approved: 'Aprovada', rejected: 'Recusada' };
+
+  $('#logout').addEventListener('click', async () => { await NV.post('api/auth.php?action=logout', {}); location.href = 'conta.html'; });
+
+  async function render() {
+    const d = await NV.get('api/company.php');
+    if (!d.ok) return (location.href = 'conta.html');
+    const c = d.company;
+    $('#unitName').textContent = c.unit_name;
+    const s = ST[c.status];
+    const b = $('#statusBadge'); b.textContent = s[0]; b.className = 'badge ' + s[1];
+    $('#statusNote').textContent = c.status === 'approved' ? 'O seu perfil está publicado. Qualquer alteração volta a ficar em análise antes de reaparecer.'
+      : c.status === 'rejected' ? 'O perfil foi recusado. ' + (c.review_note || '') + ' Corrija e guarde para voltar a ser analisado.'
+      : c.status === 'suspended' ? 'O perfil está suspenso. ' + (c.review_note || '') : 'O perfil só fica público depois de aprovado pela equipa Novara.';
+    const view = $('#viewPublic'); view.hidden = c.status !== 'approved'; view.href = 'empresa.html?id=' + c.id;
+
+    const f = $('#profileForm'), set = (n, v) => { f.elements[n].value = v || ''; };
+    ['name', 'description', 'city', 'country', 'phone', 'public_email', 'website'].forEach(n => set(n, c[n]));
+    const cat = f.elements.category_id; cat.replaceChildren(e('option', { value: 0, text: 'Selecionar' }));
+    d.categories.forEach(x => cat.append(e('option', { value: x.id, text: x.name_pt })));
+    cat.value = c.category_id || 0;
+
+    const box = $('#unitFields'); box.replaceChildren();
+    d.fields.forEach(fd => {
+      const v = (c.details && c.details[fd.key]) || '';
+      let inp;
+      if (fd.type === 'textarea') inp = e('textarea', { name: 'd_' + fd.key, rows: 3 });
+      else if (fd.type === 'select') { inp = e('select', { name: 'd_' + fd.key }, e('option', { value: '', text: 'Selecionar' }), fd.options.map(o => e('option', { value: o, text: o }))); }
+      else inp = e('input', { name: 'd_' + fd.key, type: fd.type === 'number' ? 'number' : 'text', min: 0 });
+      inp.value = v;
+      box.append(e('label', { class: fd.type === 'textarea' ? 'full' : '' }, e('span', { text: fd.label }), inp));
+    });
+    $('#unitFieldsWrap').hidden = !d.fields.length;
+    window._fields = d.fields;
+
+    const g = $('#gallery'); g.replaceChildren();
+    d.photos.forEach(p => g.append(e('figure', { class: 'ph' }, e('img', { src: p.thumb, alt: p.caption || '' }),
+      e('figcaption', {}, e('span', { class: 'badge ' + p.status, text: PH[p.status] + (p.is_cover ? ' · capa' : '') }),
+        e('span', { class: 'ph-actions' },
+          p.status === 'approved' && !p.is_cover ? e('button', { type: 'button', text: 'Capa', onclick: async () => { await NV.post('api/photos.php?action=cover', { photo_id: p.id }); render(); } }) : null,
+          e('button', { type: 'button', text: 'Apagar', onclick: async () => { await NV.post('api/photos.php?action=delete', { photo_id: p.id }); render(); } }))))));
+    $('#photoCount').textContent = d.photos.length + ' / ' + d.max_photos;
+    const m = $('#messages'); m.replaceChildren();
+    if (!d.messages.length) m.append(e('p', { class: 'note', text: 'Ainda não recebeu mensagens.' }));
+    d.messages.forEach(x => m.append(e('article', { class: 'msg' }, e('b', { text: x.name }), ' ', e('a', { href: 'mailto:' + x.email, text: x.email }), e('small', { text: ' · ' + x.created_at }), e('p', { text: x.message || '' }))));
+  }
+
+  $('#profileForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = ev.target, msg = $('#profileMsg'); msg.className = 'form-msg';
+    const body = Object.fromEntries(new FormData(f)); body.details = {};
+    (window._fields || []).forEach(fd => { body.details[fd.key] = body['d_' + fd.key] || ''; });
+    const d = await NV.post('api/company.php', body);
+    msg.classList.add(d.ok ? 'ok' : 'err'); msg.textContent = d.ok ? 'Guardado. O perfil foi enviado para análise.' : NV.err(d);
+    if (d.ok) render();
+  });
+
+  $('#photoForm').addEventListener('submit', async ev => {
+    ev.preventDefault();
+    const f = ev.target, msg = $('#photoMsg'); msg.className = 'form-msg';
+    if (!f.elements.photo.files.length) { msg.classList.add('err'); msg.textContent = 'Escolha uma foto.'; return; }
+    const btn = f.querySelector('button[type=submit]'); btn.disabled = true;
+    const d = await NV.upload('api/photos.php?action=upload', new FormData(f));
+    btn.disabled = false;
+    msg.classList.add(d.ok ? 'ok' : 'err'); msg.textContent = d.ok ? 'Foto enviada. Fica visível depois de aprovada.' : NV.err(d);
+    if (d.ok) { f.reset(); render(); }
+  });
+  render();
+})();
+
+</script></body></html>
